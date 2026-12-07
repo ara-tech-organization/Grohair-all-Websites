@@ -1,0 +1,29 @@
+{
+  "name": "grohair-perambur",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=/skin/ && node -e \"require('fs').copyFileSync('hostinger.htaccess','dist/.htaccess')\"",
+    "build:gh": "vite build --base=/Grohair-Perambur-skin/ --outDir dist-gh && node -e \"require('fs').copyFileSync('dist-gh/index.html','dist-gh/404.html')\"",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "predeploy": "npm run build:gh",
+    "deploy": "gh-pages -d dist-gh"
+  },
+  "dependencies": {
+    "lucide-react": "^1.73.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "gh-pages": "^6.3.0",
+    "oxlint": "^1.90.0",
+    "vite": "^8.3.6"
+  },
+  "homepage": "https://ara-tech-organization.github.io/Grohair-Perambur-skin/"
+}

@@ -1,0 +1,67 @@
+Thanjavur/Grohair-Thanjavur-Hair-treatment/src/components/GrohairLanding/GrohairLanding.module.css:2116: new blank line at EOF.
+Thanjavur/Grohair-Tnj hair Care/src/components/Header.jsx:11: trailing whitespace.
+[32m+[m[32m        <a[m[41m [m
+Thanjavur/Grohair-Tnj hair Care/src/components/Header.jsx:12: trailing whitespace.
+[32m+[m[32m          href="#treatments"[m[41m [m
+Thanjavur/Grohair-Tnj hair Care/src/components/TreatmentsSection.jsx:70: trailing whitespace.
+[32m+[m[32m          const sectionId = t.title.toLowerCase().includes('prp') ? 'prp' :[m[41m [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Header.jsx:7: trailing whitespace.
+[32m+[m[32m      <img[m[41m [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Header.jsx:8: trailing whitespace.
+[32m+[m[32m        src={logoImg}[m[41m [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Header.jsx:9: trailing whitespace.
+[32m+[m[32m        alt="Grohair"[m[41m [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Header.jsx:10: trailing whitespace.
+[32m+[m[32m        className="h-[50px] sm:h-[55px] w-auto min-w-[70px] sm:min-w-[80px] object-contain"[m[41m [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Header.jsx:15: trailing whitespace.
+[32m+[m[32m        <a[m[41m [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Header.jsx:16: trailing whitespace.
+[32m+[m[32m          href="#treatments"[m[41m [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Hero.jsx:67: trailing whitespace.
+[32m+[m[41m        [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Hero.jsx:70: trailing whitespace.
+[32m+[m[32m          Consult Expert Hair Doctor in Thanjavur[m[41m  [m
+Thanjavur/Grohair-Tnj hair-Solution/src/components/Hero.jsx:75: trailing whitespace.
+[32m+[m[32m          Best Hair treatment in Thanjavur[m[41m [m
+Thanjavur/Grohair-thanjavur-main/src/components/GrohairLanding/GrohairLanding.module.css:2049: new blank line at EOF.
+Thanjavur/Grohair-tnj Skin Treatment/src/components/Header.jsx:11: trailing whitespace.
+[32m+[m[32m        <a[m[41m [m
+Thanjavur/Grohair-tnj Skin Treatment/src/components/Header.jsx:12: trailing whitespace.
+[32m+[m[32m          href="#treatments"[m[41m [m
+Thanjavur/Grohair-tnj Skin Treatment/src/components/Hero.jsx:31: trailing whitespace.
+[32m+[m[41m        [m
+Thanjavur/Grohair-tnj Skin Treatment/src/components/Hero.jsx:34: trailing whitespace.
+[32m+[m[32m          Consult Expert Skin Doctor in Thanjavur[m[41m  [m
+Thanjavur/Grohair-tnj Skin Treatment/src/components/Hero.jsx:39: trailing whitespace.
+[32m+[m[32m          Best Skin treatment in Thanjavur[m[41m [m
+Thanjavur/Grohair-tnj Skin clinic/src/components/Header.jsx:11: trailing whitespace.
+[32m+[m[32m        <a[m[41m [m
+Thanjavur/Grohair-tnj Skin clinic/src/components/Header.jsx:12: trailing whitespace.
+[32m+[m[32m          href="#treatments"[m[41m [m
+Thanjavur/Grohair-tnj Skin clinic/src/components/TreatmentsSection.jsx:70: trailing whitespace.
+[32m+[m[32m          const sectionId = t.title.toLowerCase().includes('laser') ? 'laser' :[m[41m [m
+Thanjavur/Grohair-tnj-hair clinic/src/components/GrohairLanding/GrohairLanding.module.css:2058: new blank line at EOF.
+Thanjavur/grohair_thanjavur_main/appointment.html:400: trailing whitespace.
+[32m+[m[41m                          [m
+Thanjavur/grohair_thanjavur_main/index.html:43: space before tab in indent.
+[32m+[m[41m  [m	[32m<!-- Twitter Meta Tags -->[m
+Thanjavur/grohair_thanjavur_main/tnj/appointment.html:400: trailing whitespace.
+[32m+[m[41m                          [m
+Thanjavur/grohair_thanjavur_main/tnj/index.html:43: space before tab in indent.
+[32m+[m[41m  [m	[32m<!-- Twitter Meta Tags -->[m
+Thanjavur/grohair_thanjavur_main/tnj/vendor/composer/LICENSE:21: new blank line at EOF.
+Thanjavur/grohair_thanjavur_main/tnj/vendor/composer/autoload_static.php:10: trailing whitespace.
+[32m+[m[32m        'P' =>[m[41m [m
+Thanjavur/grohair_thanjavur_main/tnj/vendor/composer/autoload_static.php:17: trailing whitespace.
+[32m+[m[32m        'PHPMailer\\PHPMailer\\' =>[m[41m [m
+Thanjavur/grohair_thanjavur_main/tnj/vendor/phpmailer/phpmailer/README.md:179: trailing whitespace.
+[32m+[m[32mSee [SECURITY](https://github.com/PHPMailer/PHPMailer/tree/master/SECURITY.md) and [PHPMailer's security advisories on GitHub](https://github.com/PHPMailer/PHPMailer/security).[m[41m [m
+Thanjavur/grohair_thanjavur_main/tnj/vendor/phpmailer/phpmailer/SECURITY.md:37: new blank line at EOF.
+Thanjavur/grohair_thanjavur_main/vendor/composer/LICENSE:21: new blank line at EOF.
+Thanjavur/grohair_thanjavur_main/vendor/composer/autoload_static.php:10: trailing whitespace.
+[32m+[m[32m        'P' =>[m[41m [m
+Thanjavur/grohair_thanjavur_main/vendor/composer/autoload_static.php:17: trailing whitespace.
+[32m+[m[32m        'PHPMailer\\PHPMailer\\' =>[m[41m [m
+Thanjavur/grohair_thanjavur_main/vendor/phpmailer/phpmailer/README.md:179: trailing whitespace.
+[32m+[m[32mSee [SECURITY](https://github.com/PHPMailer/PHPMailer/tree/master/SECURITY.md) and [PHPMailer's security advisories on GitHub](https://github.com/PHPMailer/PHPMailer/security).[m[41m [m
+Thanjavur/grohair_thanjavur_main/vendor/phpmailer/phpmailer/SECURITY.md:37: new blank line at EOF.

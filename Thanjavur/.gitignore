@@ -1,0 +1,10 @@
+# Dependencies and generated builds
+**/node_modules/
+**/dist/
+**/dist-ssr/
+
+# Large deployment copy
+/grohair_thanjavur_main/grohair-thanjavur-deploy/
+/grohair_thanjavur_main/grohair-thanjavur-deploy.zip
+**/.git-backup/
+**/.claude/settings.local.json

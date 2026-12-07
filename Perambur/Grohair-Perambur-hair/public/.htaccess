@@ -1,0 +1,9 @@
+# Single-page app in the /hair/ folder: send every non-file path (/hair/thankyou, /hair/faq, ...) to index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /hair/
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /hair/index.html [L]
+</IfModule>
