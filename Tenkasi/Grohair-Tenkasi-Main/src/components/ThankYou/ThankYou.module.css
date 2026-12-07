@@ -1,0 +1,106 @@
+.thankYouPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 50px 60px;
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.4s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #d32f2f;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.5px;
+}
+
+.text {
+  font-size: 16px;
+  color: #333;
+  margin: 0 0 30px 0;
+  line-height: 1.6;
+}
+
+.button {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background: #b71c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(211, 47, 47, 0.4);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 40px 30px;
+    max-width: 90%;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .text {
+    font-size: 15px;
+  }
+
+  .button {
+    padding: 12px 35px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 35px 25px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+
+  .button {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,35 @@
+import Header                from './components/Header'
+import Hero                  from './components/Hero'
+import GuaranteeBanner       from './components/GuaranteeBanner'
+import TransformationSection from './components/TransformationSection'
+import BeforeAfterSection    from './components/BeforeAfterSection'
+import FacingSection         from './components/FacingSection'
+import TreatmentsSection     from './components/TreatmentsSection'
+import CtaBanner             from './components/CtaBanner'
+import Footer                from './components/Footer'
+import StickyBottomCta       from './components/StickyBottomCta'
+import CookieConsent         from './components/CookieConsent'
+import { useCookieConsent }  from './hooks/useCookieConsent'
+
+function App() {
+  const consent = useCookieConsent()
+
+  return (
+    <div className="pb-16">
+      <Header />
+      <Hero />
+      <GuaranteeBanner />
+      <BeforeAfterSection />
+      <FacingSection />
+      <TreatmentsSection />
+      <TransformationSection />
+      <CtaBanner />
+      <Footer />
+      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[425px] min-w-[320px] z-50 flex flex-col">
+        {consent.visible ? <CookieConsent {...consent} /> : <StickyBottomCta />}
+      </div>
+    </div>
+  )
+}
+
+export default App

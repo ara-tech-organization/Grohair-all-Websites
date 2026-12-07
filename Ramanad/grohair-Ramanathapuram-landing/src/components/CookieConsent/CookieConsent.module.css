@@ -1,0 +1,99 @@
+.banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: #fff;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.text {
+  margin: 0;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.6;
+  flex: 1 1 480px;
+  max-width: 800px;
+}
+
+.link {
+  color: #d32f2f;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.rejectBtn,
+.customizeBtn,
+.acceptBtn {
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.rejectBtn {
+  background: #fff;
+  color: #333;
+  border-color: #ccc;
+}
+
+.rejectBtn:hover {
+  background: #f2f2f2;
+}
+
+.customizeBtn {
+  background: #fff;
+  color: #d32f2f;
+  border-color: #d32f2f;
+}
+
+.customizeBtn:hover {
+  background: rgba(211, 47, 47, 0.08);
+}
+
+.acceptBtn {
+  background: #d32f2f;
+  color: #fff;
+  border-color: #d32f2f;
+}
+
+.acceptBtn:hover {
+  background: #b71c1c;
+  border-color: #b71c1c;
+}
+
+@media (max-width: 768px) {
+  .banner {
+    padding: 16px 20px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .rejectBtn,
+  .customizeBtn,
+  .acceptBtn {
+    flex: 1;
+  }
+}

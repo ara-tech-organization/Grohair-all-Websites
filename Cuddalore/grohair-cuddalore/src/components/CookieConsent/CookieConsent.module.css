@@ -1,0 +1,153 @@
+.cookieBanner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  background: #fff;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+  border-top: 1px solid #eee;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.cookieBannerInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 22px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.cookieText {
+  margin: 0;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+  flex: 1 1 auto;
+}
+
+.cookieLink {
+  color: #d32f2f;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.cookieLink:hover {
+  color: #b71c1c;
+}
+
+.cookieActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.rejectBtn,
+.customizeBtn,
+.acceptBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.rejectBtn {
+  background: #fff;
+  border: 1.5px solid #222;
+  color: #222;
+}
+
+.rejectBtn:hover {
+  background: #222;
+  color: #fff;
+}
+
+.customizeBtn {
+  background: #fff;
+  border: 1.5px solid #d32f2f;
+  color: #d32f2f;
+}
+
+.customizeBtn:hover {
+  background: #d32f2f;
+  color: #fff;
+}
+
+.acceptBtn {
+  background: #d32f2f;
+  border: 1.5px solid #d32f2f;
+  color: #fff;
+}
+
+.acceptBtn:hover {
+  background: #b71c1c;
+  border-color: #b71c1c;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cookieBannerInner {
+    padding: 20px 24px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .cookieBannerInner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 18px 20px;
+  }
+
+  .cookieText {
+    font-size: 14px;
+  }
+
+  .cookieActions {
+    justify-content: stretch;
+  }
+
+  .rejectBtn,
+  .customizeBtn,
+  .acceptBtn {
+    flex: 1 1 0;
+    padding: 12px 10px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .cookieActions {
+    flex-wrap: wrap;
+  }
+
+  .rejectBtn,
+  .customizeBtn,
+  .acceptBtn {
+    flex: 1 1 45%;
+  }
+
+  .acceptBtn {
+    flex: 1 1 100%;
+  }
+}

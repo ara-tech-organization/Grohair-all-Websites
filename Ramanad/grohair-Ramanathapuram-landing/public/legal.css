@@ -1,0 +1,164 @@
+:root {
+  --brand-red: #d32f2f;
+  --brand-red-dark: #b71c1c;
+  --ink: #222;
+  --muted: #666;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: #f8f8f8;
+  line-height: 1.7;
+}
+
+.legal-header {
+  background: #000;
+  color: #fff;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.legal-brand {
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+}
+
+.legal-brand span {
+  color: var(--brand-red);
+}
+
+.legal-header nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.legal-header nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.legal-header nav a:hover,
+.legal-header nav a.active {
+  color: var(--brand-red);
+}
+
+.legal-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.legal-wrap h1 {
+  font-size: 32px;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.legal-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.legal-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.legal-card h2 {
+  font-size: 22px;
+  margin-top: 40px;
+  margin-bottom: 12px;
+  color: var(--ink);
+  border-left: 4px solid var(--brand-red);
+  padding-left: 12px;
+}
+
+.legal-card h2:first-child {
+  margin-top: 0;
+}
+
+.legal-card h3 {
+  font-size: 17px;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.legal-card p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: #333;
+}
+
+.legal-card ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.legal-card li {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: #333;
+}
+
+.legal-card a {
+  color: var(--brand-red);
+}
+
+.legal-card hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 32px 0;
+}
+
+.legal-footer {
+  background: #000;
+  color: #999;
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+}
+
+.legal-footer a {
+  color: var(--brand-red);
+  text-decoration: none;
+}
+
+.back-home {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--brand-red);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-home:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .legal-card {
+    padding: 24px;
+  }
+
+  .legal-wrap {
+    padding: 32px 16px 60px;
+  }
+}

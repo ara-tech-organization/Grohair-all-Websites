@@ -1,0 +1,47 @@
+# Advanced GroHair & GloSkin Tenkasi — static site (Hostinger / Apache / LiteSpeed)
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Old site routes -> new pages (301 so search engines and old links move over)
+  RewriteRule ^about-us/?$ / [R=301,L]
+  RewriteRule ^treatments/?$ / [R=301,L]
+  RewriteRule ^faq/?$ / [R=301,L]
+  RewriteRule ^thankyou/?$ / [R=301,L]
+  RewriteRule ^results-may-vary/?$ /medical-disclaimer [R=301,L]
+  RewriteRule ^results-disclaimer/?$ /medical-disclaimer [R=301,L]
+  RewriteRule ^terms-conditions/?$ /terms-and-conditions [R=301,L]
+  RewriteRule ^refund-policy/?$ /refund-cancellation-policy [R=301,L]
+
+  # Clean URLs: /privacy-policy serves privacy-policy.html (no redirect)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^.]+?)/?$ $1.html [L]
+</IfModule>
+
+# Unknown URLs -> real 404 page with a genuine 404 status
+ErrorDocument 404 /404.html
+
+# Caching per ARA spec: HTML 5 minutes, assets longer
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

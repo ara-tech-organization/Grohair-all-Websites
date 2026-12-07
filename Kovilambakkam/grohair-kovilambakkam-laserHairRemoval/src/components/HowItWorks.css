@@ -1,0 +1,117 @@
+.how-it-works-section {
+  padding: 60px 0;
+  background-color: white;
+}
+
+.how-it-works-section .section-header {
+  text-align: center;
+  margin-bottom: 40px;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.how-it-works-section .primary-heading {
+  color: var(--primary);
+  font-size: 2.8rem;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.how-it-works-section .section-subtext {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.step-card {
+  text-align: center;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+}
+
+.step-number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0.15;
+  margin-bottom: -15px;
+  font-family: var(--header-font);
+}
+
+.step-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.step-description {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.section-footer {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.book-btn {
+  background-color: var(--primary);
+  color: white;
+  padding: 14px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.book-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 1200px) {
+  .steps-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .how-it-works-section {
+    padding: 70px 0;
+  }
+  
+  .how-it-works-section .primary-heading {
+    font-size: 2.2rem;
+  }
+  
+  .steps-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .step-number {
+    font-size: 3rem;
+  }
+}
