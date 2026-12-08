@@ -1,0 +1,43 @@
+{
+  "files": {
+    "main.css": "/static/css/main.58b5d924.css",
+    "main.js": "/static/js/main.0bb4bc68.js",
+    "static/media/H4.png": "/static/media/H4.14448355385c7490e0ed.png",
+    "static/media/Scalp micropigmentation.png": "/static/media/Scalp micropigmentation.abcba0a5a54266cee029.png",
+    "static/media/Microblading.png": "/static/media/Microblading.24edf40da72e2d0c7932.png",
+    "static/media/waterremoval.png": "/static/media/waterremoval.3397714d3be65eb0fdb0.png",
+    "static/media/Eyebrow-tranplant.png": "/static/media/Eyebrow-tranplant.e47398a4f6a172fe36a6.png",
+    "static/media/Hydrafacial.png": "/static/media/Hydrafacial.637b9d9e4817974efb2d.png",
+    "static/media/1.png": "/static/media/1.bfb6a28aa09f19a420f4.png",
+    "static/media/H6.png": "/static/media/H6.468dbc5b94c5ba3c772d.png",
+    "static/media/s6.png": "/static/media/s6.7ba64fcbbb722f1fb73b.png",
+    "static/media/H3.png": "/static/media/H3.c64f6c721e8740e4bc81.png",
+    "static/media/s7.png": "/static/media/s7.517d61e1e54de8f42a8a.png",
+    "static/media/s1.png": "/static/media/s1.fc6cf310d88a7b5fa687.png",
+    "static/media/logo.jpg": "/static/media/logo.c5152e1148ec243fd5c6.jpg",
+    "static/media/pattern-randomized.png": "/static/media/pattern-randomized.31306c9b10feb67fd30f.png",
+    "static/media/2.jpg": "/static/media/2.064f0b5cf6677516d2d6.jpg",
+    "static/media/03.jpg": "/static/media/03.6d550d9f4cfd9da38786.jpg",
+    "static/media/06.jpg": "/static/media/06.54d5fcf6635051f449b0.jpg",
+    "static/media/02.jpg": "/static/media/02.ab94b6d1f05dcaf1f160.jpg",
+    "static/media/07.jpg": "/static/media/07.55c071b2a426945b36a0.jpg",
+    "static/media/05.jpg": "/static/media/05.b4988bb731d5c3e7e94c.jpg",
+    "static/media/01.jpg": "/static/media/01.22878c179116e2673741.jpg",
+    "static/media/08.jpg": "/static/media/08.e34c6ae3dc0180502e96.jpg",
+    "static/media/04.jpg": "/static/media/04.b2df67fddf0b713363ee.jpg",
+    "static/media/s5.jpeg": "/static/media/s5.a9ef26dbe28b5751fd83.jpeg",
+    "static/media/04. Laser Hair Reduction.jpg": "/static/media/04. Laser Hair Reduction.69a9cc62ea6236fb3c00.jpg",
+    "static/media/logo1.png": "/static/media/logo1.762a9ce754782b5ace42.png",
+    "index.html": "/index.html",
+    "static/media/slick.svg": "/static/media/slick.2630a3e3eab21c607e21.svg",
+    "static/media/slick.eot": "/static/media/slick.a4e97f5a2a64f0ab1323.eot",
+    "static/media/slick.ttf": "/static/media/slick.c94f7671dcc99dce43e2.ttf",
+    "static/media/slick.woff": "/static/media/slick.295183786cd8a1389865.woff",
+    "main.58b5d924.css.map": "/static/css/main.58b5d924.css.map",
+    "main.0bb4bc68.js.map": "/static/js/main.0bb4bc68.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.58b5d924.css",
+    "static/js/main.0bb4bc68.js"
+  ]
+}

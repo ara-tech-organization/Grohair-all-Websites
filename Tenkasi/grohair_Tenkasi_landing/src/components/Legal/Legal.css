@@ -1,0 +1,343 @@
+/* Legal pages: white sheet with the logo red as the only accent. */
+.legal-page {
+  --legal-red: #ec2024;
+  --legal-ink: #1c1917;
+  --legal-text: #5a5450;
+  --legal-line: #edeaea;
+  --legal-tint: #fdf7f7;
+  background: #fff;
+}
+
+/* ---------- hero ---------- */
+.legal-hero {
+  position: relative;
+  background: #fff;
+  padding: 78px 0 36px;
+  border-bottom: 1px solid var(--legal-line);
+  overflow: hidden;
+}
+
+/* soft red wash bleeding in from the right */
+.legal-hero::before {
+  content: "";
+  position: absolute;
+  top: -160px;
+  right: -130px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 32, 36, 0.08), rgba(236, 32, 36, 0) 70%);
+  pointer-events: none;
+}
+
+.legal-hero .container {
+  position: relative;
+}
+
+.legal-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--legal-red);
+  padding-left: 34px;
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.legal-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 24px;
+  height: 2px;
+  background: var(--legal-red);
+}
+
+.legal-hero h1 {
+  color: var(--legal-ink);
+  font-weight: 700;
+  font-size: 2.6rem;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+}
+
+.legal-hero .legal-updated {
+  display: inline-block;
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--legal-red);
+  background: rgba(236, 32, 36, 0.06);
+  border: 1px solid rgba(236, 32, 36, 0.16);
+  border-radius: 40px;
+  padding: 5px 15px;
+}
+
+/* ---------- body ---------- */
+.legal-body {
+  padding: 54px 0 84px;
+}
+
+.legal-body .legal-intro {
+  font-size: 1.06rem;
+  line-height: 1.85;
+  color: var(--legal-ink);
+  border-left: 3px solid var(--legal-red);
+  padding-left: 20px;
+  margin-bottom: 18px;
+}
+
+.legal-section {
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--legal-line);
+  scroll-margin-top: 90px;
+}
+
+.legal-section:first-of-type {
+  border-top: 0;
+}
+
+.legal-section h2,
+.legal-contact h2,
+.legal-other h2 {
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--legal-ink);
+  letter-spacing: -0.005em;
+  margin: 0 0 14px;
+}
+
+/* numbered chip in the logo red */
+.legal-num {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin-right: 13px;
+  border-radius: 50%;
+  background: var(--legal-red);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+
+.legal-section p,
+.legal-section li,
+.legal-contact p {
+  color: var(--legal-text);
+  line-height: 1.85;
+}
+
+/* content lists: red dot bullets, no numbers */
+.legal-section ul {
+  list-style: none;
+  padding-left: 2px;
+  margin-bottom: 16px;
+}
+
+.legal-section li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 10px;
+}
+
+.legal-section li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--legal-red);
+}
+
+.legal-section li a {
+  color: var(--legal-red);
+  word-break: break-word;
+}
+
+.legal-section li a:hover {
+  text-decoration: underline;
+}
+
+/* callout for the "please note" lines */
+.legal-note {
+  background: var(--legal-tint);
+  border: 1px solid rgba(236, 32, 36, 0.14);
+  border-left: 3px solid var(--legal-red);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+/* ---------- sticky table of contents ---------- */
+.legal-toc {
+  position: sticky;
+  top: 100px;
+  background: #fff;
+  border: 1px solid var(--legal-line);
+  border-radius: 12px;
+  padding: 24px 26px;
+  box-shadow: 0 12px 34px rgba(28, 25, 23, 0.06);
+}
+
+.legal-toc h3 {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--legal-red);
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--legal-line);
+}
+
+/* numbers only here — the counter is the bullet */
+.legal-toc ol {
+  counter-reset: toc;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legal-toc li {
+  counter-increment: toc;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.legal-toc li::before {
+  content: none;
+}
+
+.legal-toc li a {
+  display: block;
+  position: relative;
+  font-size: 0.88rem;
+  color: var(--legal-text);
+  padding: 7px 0 7px 30px;
+  border-radius: 6px;
+  transition: color 0.18s, background 0.18s;
+}
+
+.legal-toc li a::before {
+  content: counter(toc) ".";
+  position: absolute;
+  left: 6px;
+  color: var(--legal-red);
+  font-size: 0.76rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.legal-toc li a:hover {
+  color: var(--legal-red);
+  background: var(--legal-tint);
+  text-decoration: none;
+}
+
+.legal-toc li a:hover::before {
+  opacity: 1;
+}
+
+/* ---------- contact + other policies ---------- */
+.legal-contact {
+  background: var(--legal-tint);
+  border: 1px solid rgba(236, 32, 36, 0.14);
+  border-radius: 12px;
+  padding: 28px 30px;
+  margin-top: 46px;
+  scroll-margin-top: 90px;
+}
+
+.legal-contact h2 {
+  margin-top: 0;
+}
+
+.legal-contact p {
+  margin-bottom: 6px;
+}
+
+.legal-contact-name {
+  font-weight: 600;
+  color: var(--legal-ink) !important;
+}
+
+.legal-contact a {
+  color: var(--legal-red);
+}
+
+.legal-contact a:hover {
+  text-decoration: underline;
+}
+
+.legal-other {
+  margin-top: 42px;
+  padding-top: 28px;
+  border-top: 1px solid var(--legal-line);
+}
+
+.legal-other h2 {
+  margin-top: 0;
+}
+
+.legal-other a {
+  display: inline-block;
+  margin: 0 10px 10px 0;
+  padding: 8px 18px;
+  font-size: 0.86rem;
+  color: var(--legal-red);
+  border: 1px solid rgba(236, 32, 36, 0.28);
+  border-radius: 40px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.legal-other a:hover {
+  background: var(--legal-red);
+  border-color: var(--legal-red);
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (max-width: 991px) {
+  .legal-hero h1 {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .legal-hero {
+    padding: 56px 0 30px;
+  }
+  .legal-hero h1 {
+    font-size: 1.75rem;
+  }
+  .legal-body {
+    padding: 38px 0 58px;
+  }
+  .legal-section h2,
+  .legal-contact h2,
+  .legal-other h2 {
+    font-size: 1.08rem;
+  }
+  .legal-num {
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    font-size: 0.78rem;
+    margin-right: 10px;
+  }
+  .legal-contact,
+  .legal-note {
+    padding: 18px;
+  }
+}

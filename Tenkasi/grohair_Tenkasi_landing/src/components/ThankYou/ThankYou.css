@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Thank You — built from the same system as Home/About:
+   red #ec2024, ink black, skewed slab motif, hairlines over heavy borders.
+   ========================================================================== */
+.ty-page {
+  --ty-red: #ec2024;
+  --ty-red-dark: #cf1a1e;
+  --ty-ink: #0f0d0d;
+  --ty-text: #5a5450;
+  --ty-line: #e8e5e4;
+  --ty-tint: #fdf7f7;
+  --ty-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ty-radius-lg: 26px;
+  --ty-radius: 14px;
+  position: relative;
+  padding: 120px 0;
+  background: #fff;
+  overflow: hidden;
+}
+
+.ty-wash {
+  position: absolute;
+  top: -260px;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 32, 36, 0.08), rgba(236, 32, 36, 0) 68%);
+  pointer-events: none;
+}
+
+.ty-container {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.ty-card {
+  padding: 64px 56px 56px;
+  background: var(--ty-tint);
+  border: 1px solid rgba(236, 32, 36, 0.16);
+  border-radius: var(--ty-radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 13, 13, 0.03), 0 24px 48px -22px rgba(236, 32, 36, 0.22);
+  text-align: center;
+}
+
+.ty-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  background: var(--ty-red);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  box-shadow: 0 14px 30px -12px rgba(236, 32, 36, 0.55);
+}
+
+.ty-slab {
+  display: inline-block;
+  transform: skewX(-6deg);
+  margin-top: 24px;
+  padding: 7px 15px 8px;
+  background: var(--ty-red);
+  border-radius: 7px;
+  line-height: 1;
+}
+
+.ty-slab > i {
+  display: inline-block;
+  transform: skewX(6deg);
+  font-style: normal;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.ty-card h1 {
+  margin: 22px 0 18px;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: var(--ty-ink);
+}
+
+.ty-lead {
+  margin: 0 auto 40px;
+  max-width: 44ch;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: var(--ty-text);
+}
+
+.ty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.ty-btn {
+  display: inline-block;
+  transform: skewX(-6deg);
+  padding: 15px 30px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ty-btn > i {
+  display: inline-block;
+  transform: skewX(6deg);
+  font-style: normal;
+  font-size: 0.93rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ty-btn:hover {
+  text-decoration: none;
+}
+
+.ty-btn-solid {
+  background: var(--ty-red);
+  box-shadow: 0 10px 24px -12px rgba(236, 32, 36, 0.55);
+}
+
+.ty-btn-solid > i {
+  color: #fff;
+}
+
+.ty-btn-solid:hover {
+  background: var(--ty-red-dark);
+  box-shadow: 0 14px 28px -12px rgba(236, 32, 36, 0.6);
+}
+
+.ty-btn-ghost {
+  background: #fff;
+  border-color: rgba(15, 13, 13, 0.14);
+}
+
+.ty-btn-ghost > i {
+  color: var(--ty-ink);
+}
+
+.ty-btn-ghost:hover {
+  background: var(--ty-ink);
+  border-color: var(--ty-ink);
+}
+
+.ty-btn-ghost:hover > i {
+  color: #fff;
+}
+
+.ty-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 36px;
+  border-top: 1px solid var(--ty-line);
+  text-align: left;
+}
+
+.ty-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ty-info-row i {
+  margin-top: 3px;
+  color: var(--ty-red);
+  font-size: 0.95rem;
+}
+
+.ty-info-row b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ty-ink);
+}
+
+.ty-info-row span {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--ty-text);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 767px) {
+  .ty-page {
+    padding: 80px 0;
+  }
+
+  .ty-container {
+    padding: 0 20px;
+  }
+
+  .ty-card {
+    padding: 48px 28px 40px;
+    border-radius: 20px;
+  }
+
+  .ty-info {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ty-btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}

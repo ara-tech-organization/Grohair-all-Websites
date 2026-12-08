@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Footer — dark ink band, built from the same system as the About page:
+   red #ec2024 accents, hairlines instead of heavy borders, generous whitespace.
+   ========================================================================== */
+.gf-footer {
+  --gf-red: #ec2024;
+  --gf-ink: #0f0d0d;
+  --gf-radius: 14px;
+  background: var(--gf-ink);
+}
+
+.gf-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- main grid ---------- */
+.gf-main {
+  padding: 88px 0 56px;
+}
+
+.gf-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr 0.9fr;
+  gap: 56px;
+}
+
+.gf-logo {
+  display: inline-block;
+  line-height: 0;
+  margin-bottom: 22px;
+}
+
+.gf-blurb {
+  margin: 0 0 24px;
+  max-width: 34ch;
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.gf-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  max-width: 30ch;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.gf-address i {
+  margin-top: 4px;
+  color: var(--gf-red);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.gf-social {
+  display: flex;
+  gap: 10px;
+}
+
+.gf-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.gf-social a:hover {
+  background: var(--gf-red);
+  border-color: var(--gf-red);
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* ---------- link columns ---------- */
+.gf-heading {
+  margin: 0 0 26px;
+  padding-bottom: 16px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gf-red);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gf-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gf-list a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.58);
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.gf-list a i {
+  color: var(--gf-red);
+  font-size: 0.8rem;
+}
+
+.gf-list a:hover {
+  color: #fff;
+  text-decoration: none;
+  padding-left: 4px;
+}
+
+/* ---------- bottom bar ---------- */
+.gf-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gf-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 26px 32px;
+}
+
+.gf-bottom-inner p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gf-bottom-inner a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.gf-bottom-inner a:hover {
+  color: var(--gf-red);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 991px) {
+  .gf-main {
+    padding: 64px 0 40px;
+  }
+
+  .gf-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px 32px;
+  }
+
+  .gf-brand {
+    grid-column: 1 / -1;
+  }
+
+  .gf-blurb,
+  .gf-address {
+    max-width: 52ch;
+  }
+}
+
+@media (max-width: 575px) {
+  .gf-container {
+    padding: 0 20px;
+  }
+
+  .gf-main {
+    padding: 48px 0 32px;
+  }
+
+  .gf-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .gf-bottom-inner {
+    justify-content: center;
+    text-align: center;
+    padding: 22px 20px;
+  }
+}

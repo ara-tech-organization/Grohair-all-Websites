@@ -1,0 +1,7 @@
+# Hostinger (Apache): serve the SPA for section paths such as /skin-clinic/concerns
+RewriteEngine On
+RewriteBase /skin-clinic/
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /skin-clinic/index.html [L]
