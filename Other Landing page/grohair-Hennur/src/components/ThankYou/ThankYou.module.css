@@ -1,0 +1,468 @@
+.container {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background-color: #fff;
+  padding: 12px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.logoImage {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.phone:hover {
+  color: #d32f2f;
+}
+
+.phoneIcon {
+  font-size: 26px;
+}
+
+/* Thank You Section */
+.thankYouSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #fdf2f2 0%, #fff 50%, #fdf2f2 100%);
+}
+
+.thankYouCard {
+  background: #fff;
+  border-radius: 20px;
+  padding: 60px 80px;
+  max-width: 550px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.checkIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4caf50, #388e3c);
+  color: #fff;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30px;
+  animation: scaleIn 0.5s ease-out 0.2s backwards;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #d32f2f;
+  margin: 0 0 15px 0;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #333;
+  margin: 0 0 10px 0;
+  font-weight: 500;
+}
+
+.message {
+  font-size: 15px;
+  color: #666;
+  margin: 0 0 35px 0;
+  line-height: 1.6;
+}
+
+.homeButton {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.homeButton:hover {
+  background: #b71c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(211, 47, 47, 0.4);
+}
+
+.homeButton:active {
+  transform: translateY(0);
+}
+
+/* Fixed Contact Icons */
+.fixedIcons {
+  position: fixed;
+  right: 20px;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9998;
+}
+
+.fixedIconCall,
+.fixedIconWhatsapp {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.fixedIconCall {
+  background: #d32f2f;
+}
+
+.fixedIconCall:hover {
+  background: #b71c1c;
+  transform: scale(1.1);
+}
+
+.fixedIconWhatsapp {
+  background: #25D366;
+}
+
+.fixedIconWhatsapp:hover {
+  background: #128C7E;
+  transform: scale(1.1);
+}
+
+/* Footer */
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 40px 0 0 0;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footerContent {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+  align-items: start;
+}
+
+.footerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  flex: 0 0 auto;
+}
+
+.footerLogo {
+  margin-bottom: 10px;
+}
+
+.footerLogoImage {
+  height: 100px;
+  width: auto;
+}
+
+.footerAddress {
+  display: flex;
+  gap: 12px;
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.7;
+  align-items: flex-start;
+  max-width: 450px;
+}
+
+.footerAddressIcon {
+  color: #d32f2f;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.footerRight {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+  flex: 0 0 auto;
+}
+
+.footerMapSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footerMap {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  width: 350px;
+}
+
+.footerMap iframe {
+  border: none;
+  display: block;
+}
+
+.footerContactSection {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: flex-end;
+}
+
+.footerContact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.footerContact p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 14px;
+  margin: 0;
+}
+
+.footerContact a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footerContact svg {
+  color: #d32f2f;
+  flex-shrink: 0;
+}
+
+.footerBottom {
+  padding: 20px 60px;
+  background: #000;
+  border-top: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footerBottom p {
+  color: #888;
+  font-size: 14px;
+  margin: 0;
+}
+
+.footerBottomHighlight {
+  color: #d32f2f;
+  font-weight: 500;
+}
+
+.footerBottomLink {
+  color: #d32f2f;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+
+.footerBottomLink:hover {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .footerContent {
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .footerLeft {
+    align-items: center;
+    text-align: center;
+  }
+
+  .footerAddress {
+    justify-content: center;
+  }
+
+  .footerRight {
+    align-items: center;
+  }
+
+  .footerContactSection {
+    align-items: center;
+  }
+
+  .footerContact {
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .thankYouCard {
+    padding: 50px 30px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .footerContent {
+    padding: 0 20px 30px;
+    gap: 30px;
+  }
+
+  .footerLogoImage {
+    height: 80px;
+  }
+
+  .footerMap {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .phone {
+    font-size: 12px;
+  }
+
+  .thankYouSection {
+    padding: 50px 15px;
+  }
+
+  .thankYouCard {
+    padding: 40px 25px;
+  }
+
+  .checkIcon {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .message {
+    font-size: 14px;
+  }
+
+  .homeButton {
+    padding: 14px 40px;
+    font-size: 15px;
+  }
+
+  .fixedIcons {
+    right: 15px;
+    bottom: 20px;
+    gap: 10px;
+  }
+
+  .fixedIconCall,
+  .fixedIconWhatsapp {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer {
+    padding: 30px 0 0 0;
+  }
+
+  .footerLogoImage {
+    height: 70px;
+  }
+
+  .footerAddress {
+    font-size: 13px;
+  }
+
+  .footerContact p {
+    font-size: 13px;
+  }
+}

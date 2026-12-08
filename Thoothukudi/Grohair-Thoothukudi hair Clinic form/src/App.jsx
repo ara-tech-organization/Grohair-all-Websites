@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Routes, Route, useNavigate, useParams } from "react-router-dom";
+import { Routes, Route, useNavigate, useParams, Navigate } from "react-router-dom";
 import "./App.css";
-import logo from "./assets/logo.png";
+import logo from "./assets/Logo.png";
 import heroBg from "./assets/hero-bg.jpg";
 import prpImg from "./assets/prp.jpg";
 import gfcImg from "./assets/gfc.jpg";
@@ -1363,6 +1363,7 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/thank-you" element={<ThankYouPage />} />
       <Route path="/:section" element={<HomePage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

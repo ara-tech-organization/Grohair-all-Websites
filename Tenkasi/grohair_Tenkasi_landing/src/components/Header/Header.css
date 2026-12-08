@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Header — premium sticky nav, built from the same system as the About page:
+   red #ec2024, ink black, skewed slab CTA, hairlines instead of heavy borders.
+   ========================================================================== */
+.gh-header {
+  --gh-red: #ec2024;
+  --gh-red-dark: #cf1a1e;
+  --gh-ink: #0f0d0d;
+  --gh-line: #e8e5e4;
+  --gh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.gh-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Anchor targets must clear the pinned header instead of landing under it. */
+[id] {
+  scroll-margin-top: 132px;
+}
+
+/* ---------- topbar ---------- */
+.gh-topbar {
+  background: var(--gh-ink);
+  overflow: hidden;
+  max-height: 40px;
+  opacity: 1;
+  transition: max-height 0.4s var(--gh-ease), opacity 0.3s ease;
+}
+
+.gh-header.is-scrolled .gh-topbar {
+  max-height: 0;
+  opacity: 0;
+}
+
+.gh-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  font-size: 0.8rem;
+}
+
+.gh-topbar-contact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gh-topbar-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.25s ease;
+}
+
+.gh-topbar-contact a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.gh-topbar-contact i {
+  color: var(--gh-red);
+  font-size: 0.78rem;
+}
+
+.gh-topbar-divider {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.gh-topbar-social {
+  display: flex;
+  gap: 8px;
+}
+
+.gh-topbar-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.78rem;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.gh-topbar-social a:hover {
+  background: var(--gh-red);
+  border-color: var(--gh-red);
+  color: #fff;
+}
+
+/* ---------- nav ---------- */
+.gh-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--gh-line);
+}
+
+.gh-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 92px;
+  transition: height 0.3s var(--gh-ease);
+}
+
+.gh-header.is-scrolled .gh-nav-inner {
+  height: 72px;
+}
+
+.gh-brand {
+  display: block;
+  line-height: 0;
+}
+
+.gh-brand img {
+  display: block;
+  width: 168px;
+  height: auto;
+  transition: width 0.3s var(--gh-ease);
+}
+
+.gh-header.is-scrolled .gh-brand img {
+  width: 144px;
+}
+
+.gh-menu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.gh-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gh-links a {
+  position: relative;
+  display: inline-block;
+  padding: 8px 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gh-ink);
+}
+
+.gh-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 2px;
+  background: var(--gh-red);
+  transition: right 0.35s var(--gh-ease);
+}
+
+.gh-links a:hover {
+  text-decoration: none;
+}
+
+.gh-links a:hover::after {
+  right: 0;
+}
+
+/* skewed slab CTA, matching the About page's buttons */
+.gh-cta {
+  display: inline-block;
+  transform: skewX(-6deg);
+  background: var(--gh-red);
+  padding: 13px 28px;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px -12px rgba(236, 32, 36, 0.5);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gh-cta > i {
+  display: inline-block;
+  transform: skewX(6deg);
+  font-style: normal;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.gh-cta:hover {
+  background: var(--gh-red-dark);
+  text-decoration: none;
+  box-shadow: 0 14px 28px -12px rgba(236, 32, 36, 0.58);
+}
+
+/* ---------- mobile toggle ---------- */
+.gh-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.gh-toggle span {
+  width: 100%;
+  height: 2px;
+  background: var(--gh-ink);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.gh-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.gh-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.gh-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 991px) {
+  [id] {
+    scroll-margin-top: 76px;
+  }
+
+  .gh-topbar {
+    display: none;
+  }
+
+  .gh-toggle {
+    display: flex;
+  }
+
+  .gh-nav-inner,
+  .gh-header.is-scrolled .gh-nav-inner {
+    height: 68px;
+  }
+
+  .gh-brand img,
+  .gh-header.is-scrolled .gh-brand img {
+    width: 140px;
+  }
+
+  .gh-menu {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #fff;
+    border-top: 1px solid var(--gh-line);
+    box-shadow: 0 20px 34px -22px rgba(15, 13, 13, 0.3);
+    transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+
+  .gh-menu.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .gh-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 32px 0;
+  }
+
+  .gh-links a {
+    display: block;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--gh-line);
+  }
+
+  .gh-links a::after {
+    display: none;
+  }
+
+  .gh-cta {
+    margin: 22px 32px 30px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .gh-container {
+    padding: 0 20px;
+  }
+
+  .gh-cta {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}

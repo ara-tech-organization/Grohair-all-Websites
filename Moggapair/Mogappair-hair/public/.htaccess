@@ -1,0 +1,20 @@
+# Hostinger (Apache): SPA fallback for the /haircare/ folder
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /haircare/
+  RewriteRule ^index\.html$ - [L]
+  RewriteRule ^thankyou/?$ index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /haircare/index.html [L]
+</IfModule>
+
+# Cache hashed build assets for a year
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|jpg|png)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

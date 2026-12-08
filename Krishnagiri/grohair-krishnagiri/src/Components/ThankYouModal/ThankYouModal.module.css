@@ -1,0 +1,133 @@
+/* Thank You Page */
+.pageWrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fce4ec 0%, #fff 50%, #fce4ec 100%);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 20px;
+}
+
+.content {
+  background: white;
+  border-radius: 20px;
+  padding: 60px 80px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Checkmark Icon */
+.checkIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  color: #fff;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.35);
+  animation: scaleIn 0.5s ease-out 0.3s backwards;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Title */
+.title {
+  color: #d32f2f;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 15px 0;
+}
+
+/* Message */
+.message {
+  color: #555;
+  font-size: 16px;
+  margin: 0 0 40px 0;
+  line-height: 1.7;
+}
+
+/* Back Button */
+.backButton {
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+}
+
+.backButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(211, 47, 47, 0.4);
+}
+
+.backButton:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content {
+    padding: 40px 30px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .checkIcon {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 35px 25px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .message {
+    font-size: 14px;
+  }
+
+  .backButton {
+    padding: 12px 32px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,6 @@
+# Dependencies (install with npm ci)
+node_modules/
+
+# Packaged deploy archives: regenerable from the build folders, and some exceed
+# GitHub's 100 MB file limit. Archives that were already tracked stay tracked.
+*.zip

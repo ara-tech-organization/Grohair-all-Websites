@@ -1,0 +1,1068 @@
+/* ==========================================================================
+   About page — built from the logo's own system:
+   red #ec2024, ink black, white, and the skewed TENKASI slab as the one
+   repeated motif. Structure comes from hairlines and whitespace.
+   ========================================================================== */
+.about-page {
+  --ab-red: #ec2024;
+  --ab-red-dark: #cf1a1e;
+  --ab-ink: #0f0d0d;
+  --ab-ink-2: #1c1917;
+  --ab-text: #5a5450;
+  --ab-line: #e8e5e4;
+  --ab-tint: #fbf8f7;
+  --ab-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ab-radius-lg: 26px;
+  --ab-radius: 18px;
+  --ab-radius-sm: 12px;
+  --ab-shadow: 0 1px 2px rgba(15, 13, 13, 0.04), 0 12px 32px -16px rgba(15, 13, 13, 0.12);
+  --ab-shadow-soft: 0 1px 2px rgba(15, 13, 13, 0.03), 0 8px 22px -14px rgba(15, 13, 13, 0.1);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   THE MOTIF — the logo's skewed slab
+   ========================================================================== */
+.ab-slab {
+  display: inline-block;
+  transform: skewX(-6deg);
+  background: var(--ab-red);
+  border-radius: 7px;
+  line-height: 1;
+}
+
+.ab-slab > i {
+  display: inline-block;
+  transform: skewX(6deg);
+  font-style: normal;
+  color: #fff;
+}
+
+/* section label */
+.ab-slab-label {
+  padding: 7px 15px 8px;
+}
+
+.ab-slab-label > i {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* the place name in the hero headline — smaller than the surrounding
+   headline text so it reads as an accent tag, not another full-size word */
+.ab-slab-title {
+  font-size: 0.56em;
+  padding: 0.1em 0.5em 0.24em;
+  border-radius: 8px;
+}
+
+.ab-slab-title > i {
+  letter-spacing: -0.01em;
+}
+
+/* index numbers: outlined by default, solid on hover */
+.ab-slab-num {
+  flex: 0 0 auto;
+  padding: 6px 12px 7px;
+  background: rgba(236, 32, 36, 0.07);
+  border: 1px solid rgba(236, 32, 36, 0.18);
+  border-radius: 999px;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.ab-slab-num > i {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ab-red);
+  transition: color 0.35s ease;
+}
+
+/* ---------- headings ---------- */
+.about-page .ab-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  color: var(--ab-ink);
+  margin: 18px 0 0;
+  max-width: 20ch;
+}
+
+.ab-head {
+  margin-bottom: 48px;
+}
+
+.ab-head-center {
+  text-align: center;
+}
+
+.about-page .ab-head-center h2 {
+  max-width: 24ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- buttons (skewed, like the slab) ---------- */
+.ab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.ab-btn {
+  display: inline-block;
+  transform: skewX(-6deg);
+  padding: 15px 32px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.4s var(--ab-ease),
+    box-shadow 0.35s ease;
+}
+
+.ab-btn > i {
+  display: inline-block;
+  transform: skewX(6deg);
+  font-style: normal;
+  font-size: 0.93rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ab-btn:hover {
+  text-decoration: none;
+}
+
+.ab-btn-solid {
+  background: var(--ab-red);
+  box-shadow: 0 10px 24px -12px rgba(236, 32, 36, 0.55);
+}
+
+.ab-btn-solid > i {
+  color: #fff;
+}
+
+.ab-btn-solid:hover {
+  background: var(--ab-red-dark);
+  box-shadow: 0 14px 28px -12px rgba(236, 32, 36, 0.6);
+}
+
+.ab-btn-ghost {
+  border-color: rgba(15, 13, 13, 0.14);
+}
+
+.ab-btn-ghost > i {
+  color: var(--ab-ink);
+}
+
+.ab-btn-ghost:hover {
+  background: var(--ab-ink);
+  border-color: var(--ab-ink);
+}
+
+.ab-btn-ghost:hover > i {
+  color: #fff;
+}
+
+.ab-btn-block {
+  display: block;
+  margin-top: 26px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.ab-hero {
+  position: relative;
+  padding: 76px 0 88px;
+  overflow: hidden;
+}
+
+.ab-hero-wash {
+  position: absolute;
+  top: -240px;
+  right: -180px;
+  width: 660px;
+  height: 660px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 32, 36, 0.07), rgba(236, 32, 36, 0) 68%);
+  pointer-events: none;
+}
+
+.ab-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 64px;
+}
+
+.ab-display {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.038em;
+  color: var(--ab-ink);
+  margin: 24px 0 44px;
+}
+
+.ab-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-right: 0.24em;
+}
+
+.ab-word-tag {
+  overflow: visible;
+  padding-right: 0;
+}
+
+.ab-hero-lead {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--ab-ink-2);
+  border-left: 2px solid var(--ab-red);
+  padding-left: 22px;
+  margin: 0 0 16px;
+  max-width: 54ch;
+}
+
+.ab-hero-sub {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--ab-text);
+  padding-left: 24px;
+  margin: 0;
+  max-width: 54ch;
+}
+
+.ab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--ab-line);
+}
+
+.ab-meta li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.83rem;
+  color: var(--ab-text);
+}
+
+.ab-meta li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  background: var(--ab-red);
+  transform: skewX(-11deg);
+}
+
+.ab-hero-visual {
+  position: relative;
+  padding: 16px 16px 0 0;
+}
+
+.ab-hero-frame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72%;
+  height: 76%;
+  border: 1px solid rgba(15, 13, 13, 0.12);
+  border-radius: var(--ab-radius-lg);
+  pointer-events: none;
+}
+
+.ab-hero-shot {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--ab-radius-lg);
+  background: var(--ab-tint);
+  box-shadow: var(--ab-shadow);
+}
+
+.ab-hero-shot img {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 42vw, 500px);
+  object-fit: cover;
+}
+
+.ab-hero-badge {
+  position: absolute;
+  left: -24px;
+  bottom: 26px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 26px 18px 22px;
+  background: #fff;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-radius);
+  box-shadow: var(--ab-shadow);
+}
+
+.ab-badge-num {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--ab-red);
+}
+
+.ab-badge-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ab-text);
+  line-height: 1.5;
+}
+
+.ab-badge-text strong {
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--ab-ink);
+}
+
+/* ==========================================================================
+   SPLIT SECTIONS — pinned title on the left, content scrolling on the right
+   ========================================================================== */
+.ab-split {
+  padding: 96px 0;
+  border-top: 1px solid var(--ab-line);
+}
+
+.ab-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 70px;
+  align-items: start;
+}
+
+/* ---------- the pinned column ---------- */
+.ab-aside-inner {
+  position: sticky;
+  top: 120px;
+}
+
+.about-page .ab-aside h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  color: var(--ab-ink);
+  margin: 20px 0 0;
+  max-width: 15ch;
+}
+
+.ab-aside-lead {
+  margin: 18px 0 0;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: var(--ab-text);
+  max-width: 32ch;
+}
+
+.ab-aside-link {
+  display: inline-block;
+  margin-top: 26px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ab-ink);
+  border-bottom: 1px solid var(--ab-red);
+  padding-bottom: 2px;
+}
+
+.ab-aside-link:hover {
+  color: var(--ab-red);
+  text-decoration: none;
+}
+
+/* progress dots + counter, tied to the row in view */
+.ab-progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 32px;
+}
+
+.ab-progress span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(236, 32, 36, 0.22);
+  transition: background 0.4s var(--ab-ease), transform 0.4s var(--ab-ease);
+}
+
+.ab-progress span.is-on {
+  background: var(--ab-red);
+  transform: scale(1.5);
+}
+
+.ab-progress b {
+  margin-left: 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ab-red);
+}
+
+.ab-progress b em {
+  font-style: normal;
+  color: var(--ab-text);
+  opacity: 0.55;
+}
+
+/* ---------- the scrolling column ---------- */
+.ab-track {
+  display: grid;
+  gap: 14px;
+}
+
+/* approach: numbered blocks that dim until they reach the middle of the view */
+.ab-step {
+  position: relative;
+  padding: 30px 28px 30px 92px;
+  background: var(--ab-tint);
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-radius);
+  opacity: 0.65;
+  transition: opacity 0.5s var(--ab-ease), background 0.5s var(--ab-ease),
+    border-color 0.5s var(--ab-ease), box-shadow 0.5s var(--ab-ease);
+}
+
+.ab-step.is-active {
+  opacity: 1;
+  background: #fff;
+  border-color: rgba(236, 32, 36, 0.16);
+  box-shadow: var(--ab-shadow-soft);
+}
+
+.ab-step-num {
+  position: absolute;
+  left: 28px;
+  top: 30px;
+  display: inline-block;
+  padding: 6px 12px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ab-red);
+  background: rgba(236, 32, 36, 0.08);
+  border: 1px solid rgba(236, 32, 36, 0.2);
+  border-radius: 999px;
+  transform: skewX(-6deg);
+  transition: background 0.4s var(--ab-ease), border-color 0.4s var(--ab-ease),
+    color 0.4s var(--ab-ease);
+}
+
+.ab-step.is-active .ab-step-num {
+  background: var(--ab-red);
+  border-color: var(--ab-red);
+  color: #fff;
+}
+
+.ab-step h3 {
+  font-size: 1.16rem;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  color: var(--ab-ink);
+  margin: 0 0 10px;
+}
+
+.ab-step p {
+  margin: 0;
+  font-size: 0.99rem;
+  line-height: 1.9;
+  color: var(--ab-text);
+}
+
+/* ==========================================================================
+   SERVICES — centred header, full-width card grid (no pin, no scroll-track)
+   ========================================================================== */
+.ab-services {
+  padding: 96px 0;
+  border-top: 1px solid var(--ab-line);
+  background: #fff;
+}
+
+.ab-services-lead {
+  margin: 18px auto 0;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: var(--ab-text);
+  max-width: 46ch;
+}
+
+.ab-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.ab-service-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  background: var(--ab-tint);
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-radius-sm);
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s var(--ab-ease),
+    box-shadow 0.35s ease;
+}
+
+.ab-service-card:hover {
+  background: #fff;
+  border-color: rgba(236, 32, 36, 0.28);
+  box-shadow: var(--ab-shadow-soft);
+  transform: translateY(-3px);
+}
+
+.ab-service-num {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 6px 11px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ab-red);
+  background: rgba(236, 32, 36, 0.08);
+  border: 1px solid rgba(236, 32, 36, 0.2);
+  border-radius: 999px;
+  transform: skewX(-6deg);
+}
+
+.ab-service-name {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--ab-ink);
+}
+
+.ab-services-foot {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.ab-services-foot .ab-note {
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+.ab-services-foot .ab-aside-link {
+  margin-top: 18px;
+}
+
+.ab-note {
+  padding: 18px 20px;
+  border-radius: var(--ab-radius-sm);
+  background: rgba(236, 32, 36, 0.05);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--ab-text);
+}
+
+/* ==========================================================================
+   ETHICS — centred header, checklist card grid
+   ========================================================================== */
+.ab-ethics {
+  padding: 96px 0;
+  border-top: 1px solid var(--ab-line);
+  background: var(--ab-tint);
+}
+
+.ab-ethics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 920px;
+  margin: 56px auto 0;
+}
+
+.ab-ethics-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 30px 28px;
+  background: #fff;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-radius);
+  box-shadow: var(--ab-shadow-soft);
+}
+
+.ab-ethics-check {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ab-red);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.ab-ethics-card p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ab-text);
+}
+
+.ab-ethics-card a {
+  color: var(--ab-ink);
+  border-bottom: 1px solid var(--ab-red);
+}
+
+.ab-ethics-card a:hover {
+  color: var(--ab-red);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   TEAM — dark inset band, the logo's second colour
+   ========================================================================== */
+.ab-team {
+  padding: 34px 0 96px;
+  background: #fff;
+}
+
+.ab-team-inner {
+  position: relative;
+  background: var(--ab-ink);
+  border-radius: var(--ab-radius-lg);
+  padding: 68px 60px;
+  overflow: hidden;
+}
+
+/* a single red wash bleeding in behind the pillars */
+.ab-team-inner::before {
+  content: "";
+  position: absolute;
+  top: -160px;
+  right: -140px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 32, 36, 0.22), rgba(236, 32, 36, 0) 68%);
+  pointer-events: none;
+}
+
+.ab-team-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.about-page .ab-team-inner h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  color: #fff;
+  margin: 22px 0 0;
+  max-width: 16ch;
+}
+
+.ab-statement {
+  margin: 20px 0 0;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.58);
+  max-width: 46ch;
+}
+
+/* ---------- the three claims, as hairline rows ---------- */
+.ab-pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ab-pillars li {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ab-pillars li:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ab-pillar-num {
+  flex: 0 0 auto;
+  min-width: 42px;
+  padding: 5px 0 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ab-red);
+}
+
+.about-page .ab-pillars h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+  margin: 0 0 7px;
+}
+
+.ab-pillars p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ab-people {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 54px 0 0;
+  padding: 0;
+  text-align: left;
+}
+
+.ab-people li {
+  padding: 26px 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--ab-radius-sm);
+}
+
+.ab-people h4 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+}
+
+.ab-people p {
+  margin: 0 0 4px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+
+.ab-person-role {
+  color: var(--ab-red) !important;
+}
+
+.ab-person-reg {
+  font-size: 0.78rem !important;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   TECHNOLOGY — centred pull statement
+   ========================================================================== */
+.ab-tech {
+  padding: 88px 0;
+  border-top: 1px solid var(--ab-line);
+  text-align: center;
+}
+
+.ab-tech .container {
+  background: var(--ab-tint);
+  border-radius: var(--ab-radius-lg);
+  padding: 56px 40px;
+}
+
+.ab-pull {
+  margin: 26px auto 0;
+  font-size: clamp(1.15rem, 2.1vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--ab-ink);
+  max-width: 40ch;
+}
+
+/* ==========================================================================
+   VISIT — full-bleed split, no card: plain details left, dark hours panel right
+   ========================================================================== */
+.ab-visit {
+  padding: 88px 0 100px;
+  border-top: 1px solid var(--ab-line);
+}
+
+.ab-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 64px;
+  align-items: center;
+}
+
+.about-page .ab-visit-info h2 {
+  font-size: clamp(1.3rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+  color: var(--ab-ink);
+  margin: 20px 0 0;
+  white-space: nowrap;
+}
+
+.ab-spec-plain {
+  margin: 40px 0 0;
+  display: grid;
+  gap: 24px;
+}
+
+.ab-spec-plain dt {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ab-red);
+  margin-bottom: 8px;
+}
+
+.ab-spec-plain dd {
+  margin: 0;
+  color: var(--ab-text);
+  line-height: 1.85;
+  font-size: 1.05rem;
+}
+
+.ab-link {
+  color: var(--ab-ink);
+  background-image: linear-gradient(var(--ab-red), var(--ab-red));
+  background-size: 0 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s var(--ab-ease), color 0.35s ease;
+}
+
+.ab-link:hover {
+  color: var(--ab-red);
+  text-decoration: none;
+  background-size: 100% 1px;
+}
+
+.ab-panel {
+  padding: 44px 40px 46px;
+  background: var(--ab-ink);
+  border-radius: var(--ab-radius-lg);
+  box-shadow: var(--ab-shadow);
+}
+
+.ab-panel h3 {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ab-red);
+  margin: 0 0 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ab-hrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 11px 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ab-hrow b {
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 991px) {
+  .ab-hero {
+    padding: 58px 0 72px;
+  }
+  .ab-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 52px;
+  }
+  .ab-hero-visual {
+    max-width: 620px;
+  }
+  .ab-split,
+  .ab-services,
+  .ab-ethics,
+  .ab-tech {
+    padding: 64px 0;
+  }
+  .ab-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab-ethics-grid {
+    grid-template-columns: 1fr;
+  }
+  .ab-team {
+    padding: 24px 0 64px;
+  }
+  .ab-team-inner {
+    padding: 54px 34px;
+  }
+  .ab-team-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .about-page .ab-team-inner h2,
+  .ab-statement {
+    max-width: none;
+  }
+  .ab-tech .container {
+    padding: 44px 28px;
+  }
+  .ab-visit {
+    padding: 64px 0 72px;
+  }
+  .ab-visit-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .ab-head {
+    margin-bottom: 34px;
+  }
+  /* the pin is a desktop affordance — stack on tablet and below */
+  .ab-split-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .ab-aside-inner {
+    position: static;
+  }
+  .ab-aside-lead {
+    max-width: 52ch;
+  }
+  .about-page .ab-aside h2 {
+    max-width: 24ch;
+  }
+  /* nothing is off-centre on a stacked layout, so show every row at full weight */
+  .ab-step {
+    opacity: 1;
+  }
+  .ab-progress {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .ab-hero {
+    padding: 44px 0 58px;
+  }
+  .ab-display {
+    margin: 20px 0 26px;
+  }
+  .ab-hero-lead {
+    padding-left: 16px;
+  }
+  .ab-hero-sub {
+    padding-left: 18px;
+  }
+  .ab-btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+  .ab-hero-visual {
+    padding: 12px 12px 0 0;
+  }
+  .ab-hero-shot img {
+    height: 290px;
+  }
+  .ab-hero-badge {
+    left: 0;
+    bottom: 14px;
+    padding: 14px 20px 14px 18px;
+    gap: 13px;
+  }
+  .ab-badge-num {
+    font-size: 2rem;
+  }
+  .ab-split,
+  .ab-services,
+  .ab-ethics,
+  .ab-tech {
+    padding: 48px 0;
+  }
+  .ab-service-grid {
+    grid-template-columns: 1fr;
+  }
+  .ab-team {
+    padding: 16px 0 48px;
+  }
+  .ab-team-inner {
+    padding: 42px 22px;
+    border-radius: 16px;
+  }
+  .ab-pillars li {
+    gap: 14px;
+    padding: 20px 0;
+  }
+  .ab-pillar-num {
+    min-width: 30px;
+  }
+  .ab-tech .container {
+    padding: 34px 20px;
+    border-radius: var(--ab-radius);
+  }
+  .ab-visit {
+    padding: 48px 0 56px;
+  }
+  .about-page .ab-visit-info h2 {
+    /* the heading is nowrap — scale it down with the viewport instead of a
+       fixed size, so it never overflows narrow phones (down to 320px) */
+    font-size: clamp(1.05rem, 5.8vw, 1.5rem);
+  }
+  .ab-step {
+    padding: 26px 20px 26px 74px;
+  }
+  .ab-step-num {
+    left: 20px;
+    top: 26px;
+  }
+  .ab-service-card {
+    padding: 16px 18px;
+  }
+  .ab-ethics-card {
+    padding: 22px 20px;
+  }
+  .ab-spec-plain {
+    gap: 20px;
+  }
+  .ab-panel {
+    padding: 30px 26px 32px;
+    border-radius: var(--ab-radius);
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/thank-you", "destination": "/thank-you.html" },
+    { "source": "/specialist", "destination": "/index.html" },
+    { "source": "/clinic", "destination": "/index.html" },
+    { "source": "/treatments", "destination": "/index.html" },
+    { "source": "/reviews", "destination": "/index.html" },
+    { "source": "/book", "destination": "/index.html" },
+    { "source": "/location", "destination": "/index.html" },
+    { "source": "/faq", "destination": "/index.html" }
+  ]
+}

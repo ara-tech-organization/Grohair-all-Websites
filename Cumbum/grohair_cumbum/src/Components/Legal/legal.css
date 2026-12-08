@@ -1,0 +1,75 @@
+.legal-content h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #000;
+  margin: 2.2rem 0 0.8rem;
+}
+
+.legal-content h2:first-child {
+  margin-top: 0;
+}
+
+.legal-content h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e3242b;
+  margin: 1.4rem 0 0.6rem;
+}
+
+.legal-content p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #333;
+  margin: 0 0 1rem;
+}
+
+.legal-content ul {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.legal-content li {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.legal-content a {
+  color: #e3242b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-content a:hover {
+  text-decoration: underline;
+}
+
+.legal-content strong {
+  color: #000;
+}
+
+.legal-content hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 2rem 0;
+}
+
+.legal-manage-btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 10px 22px;
+  background-color: #e3242b;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  transition: background 0.25s ease;
+}
+
+.legal-manage-btn:hover {
+  background-color: #c81d15;
+}

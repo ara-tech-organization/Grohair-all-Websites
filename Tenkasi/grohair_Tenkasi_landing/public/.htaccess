@@ -1,0 +1,15 @@
+# Client-side routing: serve index.html for any path that is not a real file,
+# so /privacy-policy and the other routes work on refresh and direct links.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Renamed legal slugs: 301 so search engines move the old URLs across.
+  RewriteRule ^results-disclaimer/?$ /results-may-vary [R=301,L]
+  RewriteRule ^terms-conditions/?$ /terms-and-conditions [R=301,L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

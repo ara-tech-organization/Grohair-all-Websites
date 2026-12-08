@@ -1,0 +1,102 @@
+.section {
+  padding: 80px 0 100px;
+  background: linear-gradient(180deg, #ffffff, #fafafa);
+}
+
+.container {
+  width: min(900px, 92%);
+  margin: auto;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 48px 44px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.06);
+  color: #374151;
+  line-height: 1.7;
+  font-size: 15.5px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.heading h1 {
+  color: #ec2024;
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.updated {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+.container h2 {
+  color: #111827;
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 36px;
+  margin-bottom: 14px;
+}
+
+.container h3 {
+  color: #111827;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.container h4 {
+  color: #1f2937;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 8px;
+}
+
+.container p {
+  margin: 0 0 14px;
+}
+
+.container ul {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.container li {
+  margin-bottom: 8px;
+}
+
+.container a {
+  color: #ec2024;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.container a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 50px 0 70px;
+  }
+
+  .container {
+    padding: 30px 22px;
+    border-radius: 16px;
+  }
+
+  .heading h1 {
+    font-size: 26px;
+  }
+
+  .container h2 {
+    font-size: 19px;
+  }
+}

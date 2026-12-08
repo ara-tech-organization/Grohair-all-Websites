@@ -1,0 +1,11 @@
+RewriteEngine On
+RewriteBase /skin/
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^thank-you/?$ thank-you.html [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^privacy/?$ privacy.html [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(specialist|clinic|treatments|reviews|book|location|faq)/?$ index.html [L]

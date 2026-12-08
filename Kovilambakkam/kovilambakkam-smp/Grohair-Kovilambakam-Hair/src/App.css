@@ -1,0 +1,4111 @@
+/* ==========================================================================
+   Section styles — AdGro Hair and GloSkin Kovilambakkam landing page
+   ========================================================================== */
+
+/* Header and footer are chrome, not reading columns — they run wider than the
+   1200px body shell with a tighter gutter, so the logo, phone and footer
+   columns sit close to the viewport edges instead of floating in the middle. */
+.hdr__inner,
+.ftr .shell {
+  max-width: 1560px;
+  padding-inline: clamp(16px, 2.2vw, 34px);
+}
+
+/* Footer keeps a slightly wider gutter than the header — its columns need a
+   little breathing room off the edge. */
+.ftr .shell {
+  padding-inline: clamp(20px, 3.4vw, 56px);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.hdr {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  /* White, not the gold wash it used to carry: the logo is a PNG on a solid
+     white plate, and against a cream bar that plate showed as a pale rectangle
+     around the wordmark. Nearly opaque, because the hero beneath it is now
+     dark — at 0.84 the bar picked that up through the blur and turned grey. */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.45s var(--ease-soft),
+    border-color 0.45s var(--ease-soft),
+    box-shadow 0.45s var(--ease-soft);
+}
+
+.hdr.is-stuck {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom-color: var(--gold-200);
+  box-shadow: 0 4px 26px -14px rgba(28, 17, 18, 0.22);
+}
+
+.hdr__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  height: 84px;
+  transition: height 0.4s var(--ease-soft);
+}
+
+.hdr.is-stuck .hdr__inner {
+  height: 72px;
+}
+
+.hdr__logo img {
+  /* One height everywhere. It was a clamp plus a separate rule below 400px, so
+     the wordmark grew and shrank across breakpoints and never quite matched
+     the drawer or the footer. A logo is a fixed mark, not a fluid one. */
+  height: 56px;
+  width: auto;
+  transition: transform 0.5s var(--ease);
+}
+
+.hdr__logo:hover img {
+  transform: scale(1.03);
+}
+
+.hdr__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline: auto;
+}
+
+.hdr__link {
+  position: relative;
+  padding: 9px 14px;
+  border-radius: var(--r-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color 0.3s var(--ease-soft);
+}
+
+.hdr__link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 1.5px;
+  background: var(--grad-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.42s var(--ease);
+}
+
+.hdr__link:hover,
+.hdr__link.is-active {
+  color: var(--gold-900);
+}
+
+.hdr__link.is-active {
+  font-weight: 600;
+  background: var(--gold-050);
+}
+
+.hdr__link:hover::after,
+.hdr__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.hdr__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 24px);
+  margin-left: auto;
+}
+
+.hdr__nav + .hdr__actions {
+  margin-left: 0;
+}
+
+/* Outlined pill so it reads as a second button beside the gold CTA. */
+.hdr__phone {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 16px 8px 9px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--gold-300);
+  background: var(--white);
+  text-align: left;
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease-soft),
+    background 0.35s var(--ease-soft),
+    box-shadow 0.35s var(--ease-soft);
+}
+
+.hdr__phone:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-500);
+  background: var(--gold-050);
+  box-shadow: 0 6px 18px -10px rgba(184, 22, 30, 0.5);
+}
+
+.hdr__phone-ring {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--gold-800);
+  background: var(--gold-100);
+  border: 1px solid var(--gold-200);
+  transition:
+    background 0.35s var(--ease-soft),
+    color 0.35s var(--ease-soft);
+}
+
+.hdr__phone:hover .hdr__phone-ring {
+  background: var(--gold-200);
+}
+
+.hdr__phone-num {
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-soft);
+}
+
+.hdr__phone:hover .hdr__phone-num {
+  color: var(--gold-900);
+}
+
+/* Slimmer than the page's default button — the bar reads better when the CTA
+   is not as tall as the header content it sits in. */
+.hdr__cta {
+  padding: 11px 24px;
+  font-size: 0.89rem;
+}
+
+/* The booking section is the one place on the page with no menu item, so when
+   the visitor is at the form — or landed straight on /hair/consultation — this
+   button is the only thing in the header that can say where they are.
+
+   A ring rather than a new fill. The CTA is already the loudest element up
+   there and recolouring it would read as a different button; the white gap is
+   the header's own background, so the ring sits off the edge rather than
+   thickening it. */
+.hdr__cta.is-active,
+.drawer__cta.is-active {
+  box-shadow:
+    0 0 0 2px var(--white),
+    0 0 0 4px var(--gold-600),
+    var(--sh-gold);
+}
+
+.hdr__burger,
+.drawer {
+  display: none;
+}
+
+/* ---------- Mobile drawer ---------- */
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(28, 17, 18, 0.34);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  /* Hidden, not merely transparent: at opacity 0 the links stayed in the tab
+     order and focus could land inside a menu nobody could see. */
+  visibility: hidden;
+  transition:
+    opacity 0.35s var(--ease-soft),
+    visibility 0s linear 0.35s;
+}
+
+.drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s, 0s;
+}
+
+.drawer__panel {
+  position: absolute;
+  inset: 0 0 auto;
+  /* The panel covers the header rather than sitting under it, so it carries
+     its own top bar — the 96px of reserved space above was holding a gap open
+     for a burger the panel itself was hiding. */
+  padding: 16px 22px 26px;
+  background: var(--white);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  box-shadow: var(--sh-lg);
+  transform: translateY(-14px);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.4s var(--ease-soft);
+}
+
+/* ---------- Panel top bar ---------- */
+
+.drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 52px;
+  margin-bottom: 12px;
+}
+
+.drawer__logo {
+  height: 52px;
+  width: auto;
+}
+
+.drawer__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  transition:
+    color 0.3s var(--ease-soft),
+    background 0.35s var(--ease-soft),
+    border-color 0.35s var(--ease-soft),
+    transform 0.4s var(--ease);
+}
+
+.drawer__close:hover {
+  color: var(--gold-900);
+  background: var(--gold-050);
+  border-color: var(--gold-300);
+  transform: rotate(90deg);
+}
+
+.drawer.is-open .drawer__panel {
+  transform: none;
+  opacity: 1;
+}
+
+.drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-soft);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.4s var(--ease) calc(var(--i) * 55ms + 120ms),
+    transform 0.4s var(--ease) calc(var(--i) * 55ms + 120ms),
+    color 0.25s var(--ease-soft);
+}
+
+.drawer.is-open .drawer__link {
+  opacity: 1;
+  transform: none;
+}
+
+.drawer__link svg {
+  color: var(--gold-600);
+}
+
+.drawer__link:active,
+.drawer__link.is-active {
+  color: var(--gold-800);
+}
+
+.drawer__link.is-active {
+  font-weight: 600;
+}
+
+.drawer__cta {
+  margin-top: 22px;
+}
+
+/* ==========================================================================
+   BOOKING
+   ========================================================================== */
+
+.booking {
+  background: var(--white);
+}
+
+.booking__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(34px, 5vw, 64px);
+  align-items: start;
+}
+
+.booking__sub {
+  margin-top: 16px;
+  max-width: 42ch;
+}
+
+.booking__list {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.booking__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.booking__list-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: var(--gold-800);
+  background: var(--gold-100);
+}
+
+.booking__call {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.booking__call p {
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The gold bar is a background layer, not an overlaid strip, so the card does
+   not need `overflow: hidden` to keep it inside the rounded corners — and the
+   date picker's panel is therefore free to hang past the card's edge. */
+.booking__card {
+  position: relative;
+  padding: clamp(24px, 3.4vw, 40px);
+  background:
+    var(--grad-gold) top center / 100% 4px no-repeat,
+    var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lg);
+}
+
+.booking__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.booking__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--r-full);
+  background: var(--gold-050);
+  border: 1px solid var(--gold-200);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--gold-900);
+}
+
+.booking__pulse {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3f9e5a;
+}
+
+.booking__pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(63, 158, 90, 0.5);
+  animation: pulse-ring 2s var(--ease-soft) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   FORM
+   ========================================================================== */
+
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* Stacked by default in the popup; `.invite .form__row` pairs them back up at
+   widths where the card is wide enough to hold two boxes. */
+.form--compact .form__row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.field {
+  display: block;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.field__label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field__label svg {
+  color: var(--gold-700);
+}
+
+.field__wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  transition:
+    border-color 0.3s var(--ease-soft),
+    background 0.3s var(--ease-soft),
+    box-shadow 0.3s var(--ease-soft);
+}
+
+.field__wrap > svg:first-child {
+  color: var(--muted);
+  flex: none;
+  transition: color 0.3s var(--ease-soft);
+}
+
+.field__wrap:focus-within {
+  border-color: var(--gold-500);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(237, 34, 41, 0.14);
+}
+
+.field__wrap:focus-within > svg:first-child {
+  color: var(--gold-700);
+}
+
+.field__wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.field__wrap input::placeholder {
+  color: #a9a29a;
+}
+
+/* Country code sits inline so the placeholder only has to describe the
+   10 digits — "10-digit mobile number" overflowed the narrower columns. */
+.field__prefix {
+  flex: none;
+  padding-right: 10px;
+  margin-right: 2px;
+  border-right: 1px solid var(--line);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.field__wrap--select {
+  padding-right: 44px;
+}
+
+.field__caret {
+  position: absolute;
+  right: 15px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.field__wrap:has(input[aria-invalid='true']),
+.field__wrap[aria-invalid='true'] {
+  border-color: #d5716b;
+  background: #fdf6f5;
+}
+
+/* ==========================================================================
+   PICKER — a field that opens a panel
+   Shared chrome for any control that reads as an input but reveals something
+   richer on click. The trigger borrows .field__wrap so it is the same box as
+   the text inputs above it; the panel below is `.pop`.
+   ========================================================================== */
+
+.pick {
+  position: relative;
+}
+
+/* The trigger wears .field__wrap, so it inherits the frame, the focus ring and
+   the error state from the text inputs and can never drift away from them. */
+.pick__trigger {
+  width: 100%;
+  padding-block: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Focus itself is already handled by .field__wrap:focus-within, which a button
+   satisfies for its own focus. This only adds the open state: focus has not
+   moved, but the field is plainly the active one and must look it. The default
+   focus outline is dropped because the ring below replaces it. */
+.pick.is-open .pick__trigger {
+  border-color: var(--gold-500);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(237, 34, 41, 0.14);
+}
+
+.pick__trigger:focus-visible {
+  outline: none;
+}
+
+.pick.is-open .pick__trigger > svg:first-child {
+  color: var(--gold-700);
+}
+
+.pick__value {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Matches the real placeholder colour on the text inputs beside it. */
+.pick__value.is-placeholder {
+  color: #a9a29a;
+}
+
+.pick__caret {
+  transition: transform 0.35s var(--ease);
+}
+
+.pick.is-open .pick__caret {
+  transform: rotate(180deg);
+  color: var(--gold-700);
+}
+
+/* ---------- Panel ----------
+   Stays mounted so it can animate open and shut; `inert` on the closed state
+   is what actually removes it from tab order and from the a11y tree. */
+
+.pop {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  padding: 6px;
+  border-radius: var(--r-md);
+  background: var(--white);
+  box-shadow:
+    inset 0 0 0 1px var(--gold-200),
+    0 24px 50px -22px rgba(28, 17, 18, 0.34);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.985);
+  transform-origin: top center;
+  transition:
+    opacity 0.28s var(--ease-soft),
+    transform 0.34s var(--ease),
+    visibility 0s linear 0.34s;
+}
+
+.pick.is-open .pop {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  /* Visibility flips immediately on the way in, and only after the fade out. */
+  transition-delay: 0s, 0s, 0s;
+}
+
+/* Opens upward when the field sits too close to the bottom of the viewport,
+   which is the norm for the last field in a form. */
+.pick.is-up .pop {
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform-origin: bottom center;
+  transform: translateY(8px) scale(0.985);
+}
+
+.pick.is-up.is-open .pop {
+  transform: none;
+}
+
+.field__error {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #c1544e;
+}
+
+.field--choice {
+  display: block;
+}
+
+/* ==========================================================================
+   BRANCH BADGES
+   Two clinics. A dropdown would hide both behind a click and save nothing —
+   as badges they are visible side by side and selected in one tap. Native
+   radios do the state and keyboard work; the label is the whole target.
+   ========================================================================== */
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--cream);
+  cursor: pointer;
+  transition:
+    border-color 0.3s var(--ease-soft),
+    background 0.3s var(--ease-soft),
+    box-shadow 0.35s var(--ease-soft),
+    transform 0.35s var(--ease);
+}
+
+/* The real radio, covering the label — it keeps native keyboard and form
+   semantics while the styling lives entirely on the label around it. */
+.badge input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.badge:hover {
+  border-color: var(--gold-300);
+  background: var(--gold-050);
+}
+
+.badge.is-on {
+  border-color: var(--gold-500);
+  background: linear-gradient(120deg, var(--white), var(--gold-050) 60%, var(--gold-100));
+  box-shadow: 0 14px 30px -24px rgba(28, 17, 18, 0.5);
+  transform: translateY(-1px);
+}
+
+.badge:has(input:focus-visible) {
+  outline: 2px solid var(--gold-600);
+  outline-offset: 2px;
+}
+
+/* Always present, so choosing a branch never changes the badge's width. */
+.badge__tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: transparent;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  transition:
+    color 0.25s var(--ease-soft),
+    background 0.3s var(--ease-soft),
+    box-shadow 0.3s var(--ease-soft);
+}
+
+.badge.is-on .badge__tick {
+  color: var(--cta-ink);
+  background: var(--grad-cta);
+  background-size: 200% 100%;
+  box-shadow: 0 4px 10px -4px rgba(184, 22, 30, 0.7);
+}
+
+.badge__text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.badge__text strong {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.badge__text small {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.badge.is-on .badge__text strong {
+  color: var(--gold-900);
+}
+
+/* ==========================================================================
+   CALENDAR — preferred appointment date
+   Lives inside a `.pop` panel opened from the field. Deliberately compact:
+   it hangs over the rest of the form, so every cell is sized to keep six
+   weeks plus the header inside a panel that does not dominate the page.
+   ========================================================================== */
+
+/* Width-capped, not stretched to the field. Square cells mean the panel's
+   height is a direct function of its width — left at the field's ~460px the
+   grid alone stood over 370px tall. At 320px the cells land near 42px, which
+   is still a comfortable tap target and keeps the whole panel under 300px. */
+.cal__pop {
+  right: auto;
+  width: min(320px, 100%);
+  padding: 12px 12px 10px;
+}
+
+/* The trailing glyph in the field. Not a button — the whole trigger opens the
+   panel — so it is a target the pointer can ignore. */
+.cal__open {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  /* Pulls back most of .field__wrap--select's 44px right padding, which is
+     sized for a bare caret rather than a tile. */
+  margin-right: -30px;
+  border-radius: var(--r-sm);
+  color: var(--gold-800);
+  background: var(--gold-100);
+  box-shadow: inset 0 0 0 1px var(--gold-200);
+  transition:
+    color 0.3s var(--ease-soft),
+    background 0.3s var(--ease-soft);
+}
+
+.cal-pick:hover .cal__open,
+.cal-pick.is-open .cal__open {
+  color: var(--cta-ink);
+  background: var(--gold-700);
+  box-shadow: inset 0 0 0 1px var(--gold-700);
+}
+
+.cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.cal__month {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cal__nav {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--gold-800);
+  background: var(--gold-050);
+  box-shadow: inset 0 0 0 1px var(--gold-200);
+  transition:
+    color 0.3s var(--ease-soft),
+    background 0.3s var(--ease-soft),
+    box-shadow 0.3s var(--ease-soft);
+}
+
+.cal__nav:first-child svg {
+  transform: rotate(180deg);
+}
+
+.cal__nav:hover:not(:disabled) {
+  color: var(--cta-ink);
+  background: var(--gold-700);
+  box-shadow: inset 0 0 0 1px var(--gold-700);
+}
+
+/* Kept in place at low contrast rather than hidden — a control that vanishes
+   at the edge of the booking window reads as a rendering fault. */
+.cal__nav:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.cal__heads,
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.cal__heads {
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.cal__day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  font-size: 0.81rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  transition:
+    color 0.2s var(--ease-soft),
+    background 0.22s var(--ease-soft),
+    box-shadow 0.22s var(--ease-soft);
+}
+
+.cal__day:hover:not(:disabled) {
+  background: var(--gold-100);
+  color: var(--gold-900);
+}
+
+/* The leading and trailing days of adjacent months. Shown, so the weeks read
+   as continuous, but recessed so they never compete with the real month. */
+.cal__day.is-outside {
+  color: #c9c2b8;
+}
+
+.cal__day:disabled {
+  color: #d8d2c9;
+  cursor: not-allowed;
+}
+
+.cal__day.is-today:not(.is-on) {
+  box-shadow: inset 0 0 0 1.5px var(--gold-300);
+  color: var(--gold-900);
+}
+
+.cal__day.is-on {
+  color: var(--cta-ink);
+  background: var(--grad-cta);
+  background-size: 200% 100%;
+  box-shadow: 0 6px 14px -7px rgba(184, 22, 30, 0.85);
+}
+
+/* Wins over :hover and .is-outside — a chosen day stays chosen-looking even
+   when it belongs to the month either side. */
+.cal__day.is-on:hover,
+.cal__day.is-on.is-outside {
+  color: var(--cta-ink);
+  background: var(--grad-cta);
+}
+
+.cal__foot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.cal__foot svg {
+  flex: none;
+  color: var(--gold-600);
+}
+
+.form__note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.form__note svg {
+  color: var(--gold-700);
+  flex: none;
+}
+
+.form__error-banner {
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  background: #fdf6f5;
+  border: 1px solid #f0d3d1;
+  font-size: 0.85rem;
+  color: #a8453f;
+}
+
+.form__done {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 22px 0 10px;
+  animation: pop-in 0.55s var(--ease) both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.form__done-ring {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  color: var(--gold-800);
+  background: var(--gold-100);
+  border: 1px solid var(--gold-200);
+}
+
+.form__done p {
+  max-width: 38ch;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+
+.form__again {
+  margin-top: 22px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gold-800);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   TRUST BAR
+   ========================================================================== */
+
+.trust {
+  padding-block: clamp(30px, 4vw, 42px);
+  background: linear-gradient(180deg, var(--gold-050), var(--white));
+  border-block: 1px solid var(--line);
+}
+
+.trust__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.trust__item {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 10px 8px;
+  border-right: 1px solid var(--line);
+}
+
+.trust__item:last-child {
+  border-right: 0;
+}
+
+.trust__ic {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  color: var(--gold-800);
+  background: var(--white);
+  border: 1px solid var(--gold-200);
+  box-shadow: var(--sh-xs);
+  transition:
+    transform 0.45s var(--ease),
+    background 0.35s var(--ease-soft);
+}
+
+.trust__item:hover .trust__ic {
+  transform: translateY(-3px) scale(1.05);
+  background: var(--gold-100);
+}
+
+/* Display numerals are set like the headings: weighted and tightly tracked,
+   which is what separates a figure from a large piece of body copy. */
+.trust__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  /* Deep gradient, not --grad-gold: these are the page's headline figures and
+     the pale midpoint left them barely readable against the cream. */
+  background: var(--grad-gold-deep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.trust__label {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   ABOUT
+   ========================================================================== */
+
+.about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.about__media {
+  position: relative;
+}
+
+.about__panel {
+  position: relative;
+  padding: clamp(28px, 3.4vw, 42px);
+  border-radius: var(--r-xl);
+  background: var(--grad-gold-soft);
+  border: 1px solid var(--gold-200);
+  box-shadow: var(--sh-md);
+  overflow: hidden;
+}
+
+/* Oversized monogram watermark, clipped by the panel. */
+.about__panel::after {
+  content: '';
+  position: absolute;
+  right: -70px;
+  bottom: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(237, 34, 41, 0.14), transparent 68%);
+  pointer-events: none;
+}
+
+.about__panel-mark {
+  position: relative;
+  height: clamp(46px, 5vw, 58px);
+  width: auto;
+  margin-bottom: 26px;
+  padding: 6px 12px;
+  border-radius: var(--r-sm);
+  background: var(--white);
+}
+
+.about__panel-title {
+  position: relative;
+  font-size: clamp(1.3rem, 2.1vw, 1.52rem);
+  margin-bottom: 24px;
+}
+
+.about__panel-list {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: grid;
+  gap: 15px;
+  text-align: left;
+}
+
+.about__panel-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.about__panel-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fffdf7;
+  background: linear-gradient(130deg, var(--gold-700), var(--gold-500));
+  box-shadow: 0 4px 10px -4px rgba(184, 22, 30, 0.6);
+}
+
+.about__panel-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gold-200);
+  font-size: 0.83rem;
+  color: var(--body);
+  text-align: left;
+}
+
+.about__panel-note svg {
+  flex: none;
+  color: var(--gold-700);
+}
+
+.about__stat {
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-md);
+}
+
+.about__stat strong {
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about__stat span {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.about__copy > p {
+  margin-top: 18px;
+  font-size: 1rem;
+}
+
+.about__sub {
+  margin-top: 18px;
+  font-size: 1.05rem !important;
+  font-weight: 500;
+  color: var(--gold-900);
+}
+
+.about__em {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about__pillars {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 30px 0;
+}
+
+.about__pillars li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.about__pillar-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  color: var(--gold-800);
+  background: var(--gold-100);
+  border: 1px solid var(--gold-200);
+}
+
+.about__pillars strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.about__pillars small {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   RESULTS — a case viewer, not a conveyor
+   One photograph held large beside an index of the six cases. The active row
+   opens to show its outcome and runs a timing bar; when the bar completes it
+   hands over to the next case. Everything gold lives in the frame, the rail
+   and the numerals — never on the photograph.
+   ========================================================================== */
+
+/* ---------- Head — asymmetric: copy left, provenance seal right ---------- */
+
+.rr__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 56px);
+  margin-bottom: clamp(34px, 4.6vw, 58px);
+}
+
+/* Measured in px rather than ch, because the cap has to hold the heading and
+   the lede at once and those two run at very different sizes — a ch value
+   resolves against this block's own body size and left the headline breaking
+   to three lines in a column that looked half empty. */
+.rr__head > div {
+  max-width: 620px;
+}
+
+.rr__head h2 {
+  /* Two lines by design: the clinic's claim, then who it is about. */
+  text-wrap: balance;
+}
+
+.rr__head p {
+  max-width: 48ch;
+  margin-top: 14px;
+  font-size: 1rem;
+  color: var(--body);
+}
+
+/* The seal is the section's credential: it says who took the photographs
+   before the visitor has to wonder. */
+.rr__seal {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 20px 14px 15px;
+  border-radius: var(--r-full);
+  background: linear-gradient(120deg, var(--white), var(--gold-050));
+  box-shadow:
+    inset 0 0 0 1px var(--gold-200),
+    0 18px 40px -30px rgba(28, 17, 18, 0.4);
+}
+
+.rr__seal-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--gold-800);
+  background: var(--gold-100);
+  box-shadow: inset 0 0 0 1px var(--gold-200);
+}
+
+.rr__seal-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.rr__seal-copy strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rr__seal-copy small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---------- Stage ---------- */
+
+.rr__stage {
+  display: grid;
+  /* The viewer track has a real minimum. At `minmax(0, 430px)` an
+     over-constrained row shrank it all the way to zero — the photograph
+     vanished and only the absolutely-positioned corner brackets were left
+     floating above the index. A floor of 300px means the layout would rather
+     overflow than crush the image out of existence, and the stack below takes
+     over long before it ever gets there. */
+  grid-template-columns: minmax(300px, 430px) minmax(0, 1fr);
+  gap: clamp(28px, 4.6vw, 72px);
+  align-items: start;
+}
+
+/* ---------- Viewer ---------- */
+
+.rr__viewer {
+  position: relative;
+}
+
+/* Warm bloom under the print, so the frame sits in light rather than on a
+   flat field. Sized past the plate and blurred well beyond its own edges. */
+.rr__viewer::before {
+  content: '';
+  position: absolute;
+  inset: 8% -10% -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(215, 25, 32, 0.2), transparent 72%);
+  filter: blur(30px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.rr__plate {
+  position: relative;
+  z-index: 1;
+  /* Explicit, so the ratio always has a definite width to resolve against.
+     The plate has no intrinsic size of its own — if an ancestor ever sizes to
+     fit-content it collapses to nothing and takes the photograph with it. */
+  width: 100%;
+  aspect-ratio: 970 / 1280;
+  border-radius: 10px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(170deg, var(--white), var(--gold-050));
+  box-shadow:
+    inset 0 0 0 1px var(--gold-200),
+    0 2px 4px rgba(28, 17, 18, 0.05),
+    0 42px 80px -44px rgba(28, 17, 18, 0.5);
+}
+
+/* Every case stays mounted and stacked, so switching is a cross-fade with no
+   layout shift and no second download when a case comes back around.
+   `contain` keeps each before/after collage whole — the sources arrive at two
+   ratios and a crop would cut into the comparison itself. */
+.rr__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(1.045);
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 1.4s var(--ease);
+}
+
+.rr__shot.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* Glass plate rather than a solid chip — it reads as a label on the print. */
+.rr__stamp {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 7px 14px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(201, 128, 131, 0.45);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--champ-800);
+}
+
+.rr__stamp i {
+  margin-inline: 4px;
+  font-style: normal;
+  color: var(--gold-600);
+}
+
+/* Two opposite corner brackets, set outside the plate. A full four-corner
+   frame reads as a viewfinder; a diagonal pair reads as a mount. */
+.rr__edge {
+  position: absolute;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  border: 1.5px solid var(--gold-400);
+}
+
+.rr__edge--tl {
+  top: -11px;
+  left: -11px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 12px;
+}
+
+.rr__edge--br {
+  right: -11px;
+  bottom: -11px;
+  border-top: 0;
+  border-left: 0;
+  border-bottom-right-radius: 12px;
+}
+
+/* ---------- Index ---------- */
+
+.rr__index {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rr__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gold-200);
+}
+
+.rr__count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.rr__count-now {
+  font-size: clamp(1.95rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Digits are the same width, so the counter does not jitter as it advances. */
+  font-variant-numeric: tabular-nums;
+}
+
+.rr__count-all {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--champ-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.rr__nav {
+  display: flex;
+  gap: 8px;
+}
+
+.rr__step {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--gold-800);
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--gold-200);
+  transition:
+    color 0.35s var(--ease-soft),
+    background 0.4s var(--ease-soft),
+    box-shadow 0.4s var(--ease-soft),
+    transform 0.4s var(--ease);
+}
+
+.rr__step:first-child svg {
+  transform: rotate(180deg);
+}
+
+.rr__step:hover {
+  color: #fffdf8;
+  background: var(--grad-gold-deep, var(--gold-700));
+  box-shadow: var(--sh-gold);
+  transform: translateY(-2px);
+}
+
+.rr__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rr__list li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Rows carry no chrome until they are the case being shown — the index reads
+   as a printed contents page, and the active entry is the only lit one. */
+.rr__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  padding: 17px 16px 17px 18px;
+  border-radius: 6px;
+  text-align: left;
+  transition:
+    background 0.5s var(--ease-soft),
+    box-shadow 0.5s var(--ease-soft);
+}
+
+/* Gold rail on the active entry, drawn from the centre out. */
+.rr__row::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 3px;
+  border-radius: var(--r-full);
+  background: var(--grad-gold);
+  transform: scaleY(0);
+  transition: transform 0.55s var(--ease);
+}
+
+.rr__row:hover {
+  background: var(--gold-050);
+}
+
+.rr__row.is-on {
+  background: linear-gradient(104deg, var(--white), var(--gold-050) 62%, var(--gold-100));
+  box-shadow:
+    inset 0 0 0 1px var(--gold-200),
+    0 22px 46px -34px rgba(28, 17, 18, 0.42);
+}
+
+.rr__row.is-on::before {
+  transform: scaleY(1);
+}
+
+.rr__row-no {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.9;
+  color: var(--champ-400);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s var(--ease-soft);
+}
+
+.rr__row.is-on .rr__row-no,
+.rr__row:hover .rr__row-no {
+  color: var(--gold-700);
+}
+
+.rr__row-body {
+  min-width: 0;
+}
+
+.rr__row-treat {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.9;
+  text-transform: uppercase;
+  color: var(--champ-600);
+  transition: color 0.4s var(--ease-soft);
+}
+
+.rr__row.is-on .rr__row-treat {
+  color: var(--gold-800);
+}
+
+/* 0fr → 1fr: the outcome unfolds out of the row rather than appearing in it.
+   The inner element owns the clipping so the grid can animate freely. */
+.rr__row-open {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease);
+}
+
+.rr__row.is-on .rr__row-open {
+  grid-template-rows: 1fr;
+}
+
+.rr__row-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.rr__row-cap {
+  display: block;
+  padding-top: 5px;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-soft) 0.1s;
+}
+
+.rr__row.is-on .rr__row-cap {
+  opacity: 1;
+}
+
+/* ---------- Timing bar ---------- */
+
+.rr__meter {
+  display: block;
+  height: 2px;
+  margin-top: 13px;
+  border-radius: var(--r-full);
+  background: var(--gold-200);
+  overflow: hidden;
+}
+
+.rr__meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad-gold);
+  transform-origin: left;
+  animation: rr-fill 6.4s linear;
+  /* Paused whenever the stage is off screen or under the pointer, so a case
+     never advances out from under someone reading it. */
+  animation-play-state: paused;
+}
+
+.rr__meter i[data-run='true'] {
+  animation-play-state: running;
+}
+
+@keyframes rr-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.rr__row-go {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--gold-700);
+  background: transparent;
+  opacity: 0;
+  transform: translate(-4px, 2px);
+  transition:
+    opacity 0.4s var(--ease-soft),
+    transform 0.45s var(--ease),
+    background 0.4s var(--ease-soft);
+}
+
+.rr__row:hover .rr__row-go,
+.rr__row.is-on .rr__row-go {
+  opacity: 1;
+  transform: none;
+  background: var(--gold-100);
+}
+
+/* ---------- Foot ---------- */
+
+.rr__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px clamp(24px, 4vw, 56px);
+  margin-top: clamp(30px, 4vw, 48px);
+  padding-top: clamp(22px, 3vw, 30px);
+  border-top: 1px solid var(--line);
+}
+
+.rr__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 64ch;
+  font-size: 0.79rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.rr__note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold-600);
+}
+
+/* The foot's own rule already closes the section, so the end mark sits close
+   under it rather than floating in a field of cream — and the section's bottom
+   padding is trimmed to match, since the rule is the visual full stop. */
+.rr {
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.rr .section-end {
+  margin-top: clamp(18px, 2.2vw, 26px);
+}
+
+/* ==========================================================================
+   RESULTS — responsive
+   ========================================================================== */
+
+/* Below the width the header gives up its inline nav, the section becomes a
+   swipeable slider instead of an index plus a print. Two columns leave the
+   photograph too narrow to be the subject of the section, and a six-row list
+   plus an image is a lot of vertical travel on a phone. */
+@media (max-width: 1080px) {
+  .rr__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(22px, 3.4vw, 30px);
+  }
+
+  /* Full-bleed out of the shell, so a slide can sit centred with the next one
+     showing at both edges — that peek is what says "swipe" without a label. */
+  .rr__slider {
+    width: 100vw;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .rr__slider .rr__bar {
+    max-width: var(--shell);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .rr__track {
+    display: flex;
+    gap: clamp(12px, 3vw, 20px);
+    margin: 14px 0 0;
+    /* The side padding is what centres the first and last slides — without it
+       they snap flush to the viewport edge with nothing beside them. */
+    padding: 4px calc(50% - min(41vw, 190px)) 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    /* Driven by thumb, arrows and dots; a scrollbar under it adds nothing. */
+    scrollbar-width: none;
+  }
+
+  .rr__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rr__slide {
+    flex: 0 0 min(82vw, 380px);
+    scroll-snap-align: center;
+    /* Off-centre slides sit back, so the current case reads as the subject
+       rather than as one of three equals. */
+    opacity: 0.44;
+    transform: scale(0.94);
+    transition:
+      opacity 0.45s var(--ease-soft),
+      transform 0.55s var(--ease);
+  }
+
+  .rr__slide[aria-current] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .rr__slide .rr__plate {
+    border-radius: 10px;
+  }
+
+  /* `contain` keeps each before/after collage whole — the sources arrive at
+     two ratios and a crop would cut into the comparison itself. */
+  .rr__slide-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .rr__slide-cap {
+    display: grid;
+    gap: 3px;
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  .rr__slide-cap strong {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  /* ---------- Dots ---------- */
+
+  .rr__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  /* The tap target is the button; the visible dot is drawn inside it, so the
+     row stays finger-friendly without a line of oversized dots. */
+  .rr__dot {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+  }
+
+  .rr__dot::before {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--r-full);
+    background: var(--champ-400);
+    transform: translate(-50%, -50%);
+    transition:
+      width 0.45s var(--ease),
+      background 0.35s var(--ease-soft);
+  }
+
+  .rr__dot.is-on::before {
+    width: 22px;
+    background: var(--grad-gold);
+  }
+
+  .rr__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rr__head > div {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  /* A wider slide with a narrower peek — at 82vw the neighbours ate so much of
+     a phone screen that the current case stopped feeling like the subject. */
+  .rr__slide {
+    flex-basis: 86vw;
+  }
+
+  .rr__track {
+    padding-inline: calc(50% - 43vw);
+  }
+
+  .rr__seal {
+    width: 100%;
+  }
+
+  .rr__row {
+    gap: 12px;
+    padding: 15px 12px 15px 15px;
+  }
+
+  .rr__row-cap {
+    font-size: 0.95rem;
+  }
+
+  .rr__foot .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Motion off: no hand-off between cases, so the index becomes a plain manual
+   picker. The bar is hidden rather than frozen — a bar that never moves looks
+   broken. */
+@media (prefers-reduced-motion: reduce) {
+  .rr__meter {
+    display: none;
+  }
+
+  .rr__shot {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   SERVICES
+   ========================================================================== */
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.svc {
+  position: relative;
+  padding: clamp(24px, 2.6vw, 32px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-color 0.4s var(--ease-soft);
+}
+
+.svc:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-300);
+  box-shadow: var(--sh-lg);
+}
+
+.svc__ic {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 22px;
+  border-radius: 6px;
+  color: var(--gold-800);
+  background: var(--gold-100);
+  border: 1px solid var(--gold-200);
+  transition:
+    transform 0.5s var(--ease),
+    background 0.4s var(--ease-soft),
+    color 0.4s var(--ease-soft);
+}
+
+.svc:hover .svc__ic {
+  transform: scale(1.06) rotate(-4deg);
+  color: #fffdf7;
+  background: linear-gradient(125deg, var(--gold-700), var(--gold-500));
+  border-color: transparent;
+}
+
+.svc h3 {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+}
+
+.svc p {
+  position: relative;
+  z-index: 1;
+  font-size: 0.92rem;
+}
+
+.svc__glow {
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(237, 34, 41, 0.16), transparent 68%);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.6s var(--ease-soft),
+    transform 0.7s var(--ease);
+}
+
+.svc:hover .svc__glow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.services__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-top: clamp(28px, 3.6vw, 44px);
+  padding: clamp(22px, 3vw, 32px) clamp(24px, 3.4vw, 40px);
+  background: var(--grad-gold-soft);
+  border: 1px solid var(--gold-200);
+  border-radius: var(--r-lg);
+}
+
+.services__cta strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.services__cta span {
+  font-size: 0.9rem;
+  color: var(--body);
+}
+
+/* ==========================================================================
+   WHY US
+   ========================================================================== */
+
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.why__item {
+  padding: clamp(24px, 2.6vw, 32px);
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-color 0.4s var(--ease-soft);
+}
+
+.why__item:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-300);
+  box-shadow: var(--sh-md);
+}
+
+.why__ic {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  color: var(--gold-800);
+  background: var(--gold-100);
+  border: 1px solid var(--gold-200);
+  transition: transform 0.5s var(--ease);
+}
+
+.why__item:hover .why__ic {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.why__item h3 {
+  margin-bottom: 10px;
+  font-size: 1.26rem;
+}
+
+.why__item p {
+  font-size: 0.89rem;
+}
+
+/* ==========================================================================
+   REVIEWS — sticky score panel beside a stacked review list
+   ========================================================================== */
+
+.stars {
+  display: flex;
+  gap: 3px;
+  color: var(--gold-500);
+}
+
+.reviews__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(32px, 5vw, 78px);
+  align-items: start;
+}
+
+.reviews__aside {
+  position: sticky;
+  top: 108px;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: var(--white);
+  border: 1px solid var(--gold-200);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+}
+
+.score__value {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.score__meta small {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.reviews__intro {
+  margin: 22px 0 28px;
+  font-size: 0.94rem;
+}
+
+/* ---------- Review list ---------- */
+
+.reviews__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.rev {
+  position: relative;
+  padding: clamp(24px, 3vw, 34px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rev:first-child {
+  padding-top: 0;
+}
+
+.rev:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rev__head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+.rev__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #fffdf7;
+  background: linear-gradient(130deg, var(--gold-700), var(--gold-500));
+  box-shadow: 0 6px 16px -8px rgba(184, 22, 30, 0.75);
+}
+
+.rev__who {
+  min-width: 0;
+}
+
+.rev__who strong {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rev__who small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.rev__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 13px;
+  border-radius: var(--r-full);
+  background: var(--gold-050);
+  border: 1px solid var(--gold-200);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--gold-900);
+  white-space: nowrap;
+}
+
+.rev__text {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  line-height: 1.78;
+  color: var(--body);
+}
+
+/* ==========================================================================
+   FAQ
+   ========================================================================== */
+
+.faq__inner {
+  max-width: 900px;
+}
+
+.faq__list {
+  display: grid;
+  gap: 14px;
+}
+
+.qa {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition:
+    border-color 0.4s var(--ease-soft),
+    box-shadow 0.4s var(--ease-soft);
+}
+
+.qa.is-open {
+  border-color: var(--gold-300);
+  box-shadow: var(--sh-md);
+}
+
+.qa__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding: 20px clamp(18px, 2.4vw, 26px);
+  text-align: left;
+  font-size: clamp(0.95rem, 1.4vw, 1.02rem);
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.3s var(--ease-soft);
+}
+
+.qa__q:hover {
+  color: var(--gold-900);
+}
+
+.qa__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--gold-800);
+  background: var(--gold-100);
+  transition:
+    transform 0.45s var(--ease),
+    background 0.35s var(--ease-soft),
+    color 0.35s var(--ease-soft);
+}
+
+.qa.is-open .qa__icon {
+  transform: rotate(180deg);
+  color: #fffdf7;
+  background: linear-gradient(130deg, var(--gold-700), var(--gold-500));
+}
+
+.qa__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+.qa.is-open .qa__panel {
+  grid-template-rows: 1fr;
+}
+
+.qa__panel > p {
+  overflow: hidden;
+  margin: 0;
+  padding-inline: clamp(18px, 2.4vw, 26px);
+  font-size: 0.93rem;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-soft);
+}
+
+.qa.is-open .qa__panel > p {
+  padding-bottom: 22px;
+  opacity: 1;
+}
+
+.faq__cta {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: clamp(30px, 4vw, 44px);
+  text-align: center;
+}
+
+.faq__cta p {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+/* Deep bronze-gold ground sampled from the dark end of the logo gradient.
+   Footer-scoped tokens flip the whole block to light-on-dark in one place. */
+.ftr {
+  --f-ink: #fffdf6;
+  --f-body: rgba(255, 246, 246, 0.78);
+  --f-muted: rgba(255, 246, 246, 0.55);
+  --f-line: rgba(255, 225, 225, 0.18);
+  --f-accent: var(--gold-300);
+
+  padding-top: clamp(42px, 4.8vw, 66px);
+  padding-bottom: clamp(24px, 3.2vw, 36px);
+  background: linear-gradient(155deg, #6b0f14 0%, #8f141b 46%, #4d090d 100%);
+  border-top: 1px solid var(--gold-600);
+  color: var(--f-body);
+}
+
+.ftr__top {
+  display: grid;
+  /* One clinic, so the middle column no longer needs double width; the map
+     takes the room instead of leaving a gap before Quick Links. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.55fr);
+  gap: clamp(28px, 3.4vw, 48px);
+  padding-bottom: clamp(26px, 3vw, 36px);
+}
+
+/* The logo is a PNG on a white plate, so on the red ground it sits on a white
+   card rather than being knocked out. */
+.ftr__brand img {
+  height: 84px;
+  width: auto;
+  margin-bottom: 20px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  background: var(--white);
+}
+
+.ftr__social {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ftr__social a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 225, 225, 0.34);
+  color: var(--f-ink);
+  transition:
+    background 0.3s var(--ease-soft),
+    transform 0.3s var(--ease);
+}
+
+.ftr__social a:hover {
+  background: rgba(255, 246, 246, 0.16);
+  transform: translateY(-2px);
+}
+
+.ftr__brand p {
+  max-width: 40ch;
+  font-size: 0.89rem;
+  color: var(--f-body);
+}
+
+/* Stacked, not side by side: the two are a first choice and a fallback, and a
+   row made them read as equal options — with the address, being plain text
+   next to a pill, coming off as an afterthought tacked onto the button. */
+.ftr__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+/* The same pill as the phone above it, one step quieter — a lighter outline,
+   a dimmer fill and normal weight. Matching it exactly would make two equal
+   buttons; the clinic answers faster by phone, and the pair should say so. */
+.ftr__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 225, 225, 0.2);
+  background: rgba(255, 246, 246, 0.05);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--f-body);
+  /* Long address, narrow column — it has to be allowed to break rather than
+     push the pill past the column edge. */
+  overflow-wrap: anywhere;
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease-soft),
+    background 0.35s var(--ease-soft),
+    color 0.3s var(--ease-soft);
+}
+
+.ftr__mail svg {
+  flex: none;
+  color: var(--f-accent);
+}
+
+.ftr__mail:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-300);
+  background: rgba(255, 246, 246, 0.12);
+  color: var(--f-ink);
+}
+
+/* Outlined pill on the bronze ground — reads as a button without competing
+   with the gold CTAs used through the page body. */
+.ftr__phone {
+  /* Block-level so the rating badge drops onto its own line below. */
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 9px 18px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 225, 225, 0.34);
+  background: rgba(255, 246, 246, 0.08);
+  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  font-weight: 600;
+  color: var(--f-ink);
+  /* A phone number must never break across lines — squeezed into a narrow
+     column it wrapped into three stacked fragments inside a round pill. */
+  white-space: nowrap;
+  transition:
+    transform 0.35s var(--ease),
+    background 0.35s var(--ease-soft),
+    border-color 0.35s var(--ease-soft),
+    color 0.3s var(--ease-soft);
+}
+
+.ftr__phone svg {
+  color: var(--f-accent);
+  flex: none;
+}
+
+.ftr__phone:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 246, 246, 0.16);
+  border-color: var(--gold-300);
+}
+
+/* Named explicitly rather than inherited: a 0.78rem uppercase label at 0.14em
+   tracking is UI, not display type, and it must not follow if a second face is
+   ever reintroduced for headings. */
+.ftr__h {
+  margin-bottom: 20px;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--f-accent);
+}
+
+/* Drops to a single column rather than squeezing an address below its
+   comfortable measure. */
+.ftr__branch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px 24px;
+}
+
+.ftr__branch strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--f-ink);
+}
+
+.ftr__branch strong svg {
+  color: var(--f-accent);
+  flex: none;
+}
+
+.ftr__branch address {
+  display: grid;
+  gap: 2px;
+  font-style: normal;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--f-body);
+}
+
+/* Each line sits on its own row; only a genuinely over-long line wraps, and
+   `pretty` keeps it from leaving a one-word orphan when it does. */
+.ftr__branch address span {
+  display: block;
+  text-wrap: pretty;
+}
+
+/* Thumbnail map under each address — the only map on the page. */
+.ftr__branch-map {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 440px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--f-line);
+  background: rgba(255, 246, 246, 0.08);
+}
+
+.ftr__branch-map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.ftr__links ul {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ftr__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.89rem;
+  color: var(--f-body);
+  transition:
+    color 0.3s var(--ease-soft),
+    gap 0.3s var(--ease);
+}
+
+.ftr__links a svg {
+  color: var(--f-accent);
+}
+
+.ftr__links a:hover {
+  gap: 13px;
+  color: var(--f-ink);
+}
+
+.ftr__legal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 26px;
+  border-top: 1px solid var(--f-line);
+  font-size: 0.82rem;
+  color: var(--f-muted);
+}
+
+.ftr__legal a:hover {
+  color: var(--f-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ftr__credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ftr__credit a {
+  font-weight: 600;
+  color: var(--f-accent);
+  transition: color 0.3s var(--ease-soft);
+}
+
+.ftr__credit a:hover {
+  color: var(--gold-200);
+}
+
+.ftr__credit-heart {
+  color: var(--gold-400);
+  animation: credit-beat 2.6s var(--ease-soft) infinite;
+}
+
+@keyframes credit-beat {
+  0%,
+  82%,
+  100% {
+    transform: scale(1);
+  }
+  88% {
+    transform: scale(1.22);
+  }
+  94% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ftr__credit-heart {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   STICKY MOBILE BAR
+   ========================================================================== */
+
+.action-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 88;
+  display: none;
+  gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 30px -14px rgba(28, 17, 18, 0.24);
+}
+
+/* Long labels must shrink rather than overflow — "Book an Appointment" is a
+   wide string for a 34%/66% split on a small phone. */
+.action-bar__btn {
+  min-width: 0;
+}
+
+.action-bar__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border-radius: var(--r-full);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.action-bar__btn--call {
+  flex: 0 0 36%;
+  color: var(--gold-900);
+  background: var(--gold-100);
+  border: 1.5px solid var(--gold-300);
+  white-space: nowrap;
+}
+
+.action-bar__btn--book {
+  flex: 1;
+  color: var(--cta-ink);
+  background: var(--grad-cta);
+  background-size: 200% 100%;
+  box-shadow: var(--sh-gold);
+}
+
+/* ==========================================================================
+   OVERLAYS — exit popup + call modal
+   ========================================================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  /* Start-aligned, not centred. A centred grid item taller than its container
+     overflows equally in both directions, and the top half — the heading and
+     the first field — becomes unreachable because a scroll container cannot
+     scroll above its start edge. The card's own `margin-block: auto` still
+     centres it whenever there is room to spare. */
+  align-items: start;
+  justify-items: center;
+  padding: 20px;
+  background: rgba(28, 17, 18, 0.5);
+  backdrop-filter: blur(5px);
+  animation: fade-in 0.3s var(--ease-soft) both;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.invite,
+.call {
+  position: relative;
+  width: 100%;
+  background: var(--white);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lg);
+  animation: modal-in 0.5s var(--ease) both;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+}
+
+.invite {
+  max-width: 460px;
+  padding: clamp(22px, 3.2vw, 30px);
+  margin-block: auto;
+}
+
+/* ---------- Popup height ----------
+   This card has to clear a phone's viewport with the keyboard raised, so every
+   gap in it is tighter than the same component gets in the page body. The form
+   keeps its field sizes — only the space between things comes down. */
+
+.invite .eyebrow {
+  margin-bottom: 11px;
+  padding-block: 5px;
+}
+
+.invite .form {
+  gap: 11px;
+}
+
+.invite .field__label {
+  margin-bottom: 4px;
+  font-size: 0.68rem;
+}
+
+/* Name and phone stay one per row in the popup, as in the booking form — the
+   fields read down a single column and every label sits over its own box. */
+.invite .form__row {
+  gap: 11px;
+}
+
+/* Field height is the single biggest lever left: three of them at 14px block
+   padding is 24px more than three at 10px, and the inputs are still a
+   comfortable 44px tall. */
+.invite .field__wrap input {
+  padding-block: 11px;
+}
+
+.invite .badge {
+  padding: 10px 12px;
+}
+
+.invite .badge__tick {
+  width: 21px;
+  height: 21px;
+}
+
+/* The date trigger matches the inputs above it — the shared .pick__trigger
+   padding is set for the roomier booking form. */
+.invite .pick__trigger {
+  padding-block: 11px;
+}
+
+.invite .cal__open {
+  width: 27px;
+  height: 27px;
+}
+
+/* ---------- Popup height, by viewport height ----------
+   Width was the wrong axis to trim on. What actually constrains this card is
+   how tall the window is: a tablet in landscape and a phone in portrait can be
+   nowhere near each other in width and hit exactly the same wall. These fire
+   on height alone, so short laptop windows are covered too. */
+
+@media (max-height: 900px) {
+  /* The sub-line repeats what the submit button and the confidentiality note
+     both already say, so it is the first thing that can go. */
+  .invite__sub {
+    display: none;
+  }
+
+  .invite h3 {
+    font-size: 1.14rem;
+  }
+
+  .invite .form {
+    gap: 9px;
+  }
+
+  .invite .eyebrow {
+    margin-bottom: 9px;
+  }
+
+  .invite__dismiss {
+    margin-top: 9px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-height: 740px) {
+  /* The ✕ in the corner does the same job, so the link is duplication. */
+  .invite__dismiss {
+    display: none;
+  }
+
+  .invite .field__wrap input,
+  .invite .pick__trigger {
+    padding-block: 9px;
+  }
+
+  .invite .badge {
+    padding: 8px 10px;
+  }
+
+  .invite .field__label {
+    margin-bottom: 3px;
+  }
+
+  .invite {
+    padding: 18px 16px 20px;
+  }
+}
+
+.invite .form__note {
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+
+.invite .btn--lg {
+  padding-block: 14px;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   THANK-YOU
+   Shown over the landing page after a submit. Not a modal — there is nothing
+   behind it to return to mid-task — so it covers the viewport in the page's
+   own paper rather than dimming it behind a scrim.
+   ========================================================================== */
+
+.ty {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  padding: clamp(14px, 4vw, 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(168deg, var(--white) 0%, var(--cream) 58%, #fff6f6 100%);
+  animation: fade-in 0.4s var(--ease-soft) both;
+}
+
+/* `margin: auto`, not `align-items: center`. Centred alignment overflows
+   equally in both directions once the card is taller than the window, and a
+   scroll container cannot scroll above its start edge — the heading would
+   become unreachable on a short phone. Auto margins centre when there is room
+   and simply stop when there is not. */
+.ty__card {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: clamp(24px, 5vw, 44px);
+  text-align: center;
+  border-radius: var(--r-lg);
+  background:
+    var(--grad-cta) top center / 100% 4px no-repeat,
+    var(--white);
+  box-shadow: var(--sh-lg);
+  animation: modal-in 0.55s var(--ease) both;
+}
+
+.ty__ring {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 13vw, 68px);
+  height: clamp(56px, 13vw, 68px);
+  margin: 0 auto clamp(14px, 2.6vw, 20px);
+  border-radius: 50%;
+  color: var(--cta-ink);
+  background: var(--grad-cta);
+  background-size: 200% 100%;
+  box-shadow: 0 14px 34px -12px rgba(184, 22, 30, 0.5);
+}
+
+.ty__card h2 {
+  font-size: clamp(1.35rem, 3.6vw, 1.9rem);
+}
+
+.ty__lede {
+  max-width: 38ch;
+  margin: 10px auto 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.ty__next {
+  margin-top: clamp(16px, 3vw, 24px);
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  text-align: left;
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px var(--gold-200);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.ty__next strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-900);
+}
+
+.ty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(18px, 3.4vw, 26px);
+}
+
+.ty__fine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.ty__fine svg {
+  flex: none;
+  color: var(--gold-600);
+}
+
+@media (max-width: 460px) {
+  .ty__actions .btn {
+    width: 100%;
+  }
+}
+
+/* Short windows — the same trimming the popup does, for the same reason. */
+@media (max-height: 700px) {
+  .ty__lede {
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
+
+  .ty__next {
+    margin-top: 14px;
+    font-size: 0.82rem;
+  }
+
+  .ty__actions .btn {
+    padding-block: 12px;
+  }
+}
+
+/* ==========================================================================
+   CALL-URGENCY POPUP
+   Follows the lead form when it is dismissed. Shares the lead popup's card,
+   close button and dismiss link — it is the same conversation continued, not a
+   second design — but swaps the gold CTA for red. Gold is what every other
+   button on the page uses; a single warm red is what marks this one as the
+   different, time-bound offer without a second accent entering the system.
+   ========================================================================== */
+
+.urg {
+  --urg-red: #b23b2c;
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin-block: auto;
+  padding: clamp(22px, 3.2vw, 30px);
+  text-align: center;
+  border-radius: var(--r-lg);
+  background:
+    var(--grad-gold) top center / 100% 4px no-repeat,
+    linear-gradient(170deg, var(--white), var(--gold-050));
+  box-shadow: var(--sh-lg);
+  animation: modal-in 0.5s var(--ease) both;
+}
+
+.urg__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.urg__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--r-full);
+  background: var(--gold-100);
+  box-shadow: inset 0 0 0 1px var(--gold-200);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-900);
+}
+
+.urg__tag--live {
+  background: #fdecea;
+  box-shadow: inset 0 0 0 1px #f3cdc7;
+  color: var(--urg-red);
+}
+
+.urg__blip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--urg-red);
+}
+
+/* Only when motion is allowed — a pulsing dot is decoration, and it sits next
+   to the one claim on this card a visitor is most likely to be sceptical of. */
+.urg__blip.is-live {
+  animation: urg-blip 1.8s var(--ease-soft) infinite;
+}
+
+@keyframes urg-blip {
+  50% {
+    box-shadow: 0 0 0 5px rgba(178, 59, 44, 0.16);
+  }
+}
+
+.urg h3 {
+  font-size: clamp(1.2rem, 2.4vw, 1.46rem);
+  line-height: 1.24;
+}
+
+.urg__sub {
+  max-width: 34ch;
+  margin: 8px auto 16px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+/* ---------- Price ---------- */
+
+.urg__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--gold-050);
+  box-shadow: inset 0 0 0 1px var(--gold-200);
+}
+
+.urg__price s {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.urg__price svg {
+  align-self: center;
+  color: var(--gold-600);
+}
+
+.urg__price strong {
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.urg__price small {
+  flex: 1 0 100%;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Countdown ---------- */
+
+.urg__timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(253, 250, 244, 0.62);
+}
+
+.urg__timer time {
+  /* Tabular figures, or the whole row jitters once a second as the digits
+     change width. */
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-300);
+}
+
+/* ---------- Call ---------- */
+
+.urg__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 15px 20px;
+  border-radius: var(--r-full);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff8f6;
+  background: linear-gradient(122deg, #96301f, var(--urg-red) 52%, #a33628);
+  background-size: 200% 100%;
+  box-shadow: 0 14px 34px -12px rgba(178, 59, 44, 0.6);
+  transition:
+    transform 0.4s var(--ease),
+    background-position 0.7s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.urg__cta:hover {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow: 0 18px 40px -12px rgba(178, 59, 44, 0.7);
+}
+
+.urg__proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 0;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.74rem;
+  color: var(--body);
+}
+
+/* Bullet lives on the separator, so it never orphans onto a wrapped line. */
+.urg__proof li + li::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin-inline: 10px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: var(--champ-400);
+}
+
+.urg__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.urg__note svg {
+  flex: none;
+  color: var(--gold-600);
+}
+
+@media (max-width: 400px) {
+  .urg {
+    padding: 18px 15px 20px;
+  }
+
+  .urg__price strong {
+    font-size: 1.6rem;
+  }
+
+  .urg__cta {
+    font-size: 0.92rem;
+    padding-inline: 14px;
+  }
+}
+
+/* The gold bar is a background layer on the card, not a strip laid over it.
+   The card used to clip an absolutely-positioned bar with `overflow: hidden`,
+   which it can no longer do — the branch dropdown has to be able to hang past
+   the card's edge. Rounding the bar itself did not work either: a 24px radius
+   on a 4px-tall box gets scaled down to almost nothing, so its square ends
+   overhung the curve. As a background layer it is clipped by the card's own
+   border-radius and follows the corners exactly. */
+.invite {
+  background:
+    var(--grad-gold) top center / 100% 4px no-repeat,
+    var(--white);
+}
+
+.invite h3 {
+  font-size: clamp(1.18rem, 2.3vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.invite__sub {
+  margin: 8px 0 16px;
+  font-size: 0.86rem;
+}
+
+.invite__close,
+.call__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--cream);
+  transition:
+    background 0.3s var(--ease-soft),
+    color 0.3s var(--ease-soft),
+    transform 0.35s var(--ease);
+}
+
+.invite__close:hover,
+.call__close:hover {
+  color: var(--ink);
+  background: var(--gold-100);
+  transform: rotate(90deg);
+}
+
+.invite__dismiss {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  transition: color 0.3s var(--ease-soft);
+}
+
+.invite__dismiss:hover {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Call confirmation ---------- */
+
+.call {
+  max-width: 372px;
+  padding: clamp(30px, 4vw, 40px) clamp(24px, 3.4vw, 34px) clamp(24px, 3vw, 30px);
+  text-align: center;
+}
+
+.call__pulse {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  color: #fffdf7;
+  background: linear-gradient(130deg, var(--gold-700), var(--gold-500));
+  box-shadow: var(--sh-gold);
+}
+
+.call__pulse::before,
+.call__pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold-400);
+  animation: call-ring 1.9s var(--ease-soft) infinite;
+}
+
+.call__pulse::after {
+  animation-delay: 0.95s;
+}
+
+@keyframes call-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.call__eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.call h3 {
+  margin-top: 8px;
+  font-size: 1.44rem;
+}
+
+.call__branch {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--gold-800);
+  letter-spacing: 0;
+}
+
+.call__number {
+  margin: 14px 0 24px;
+  font-size: 1.14rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.call__track {
+  height: 3px;
+  margin-top: 18px;
+  border-radius: var(--r-full);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.call__track span {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--grad-gold);
+  transform-origin: left;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+
+   Breakpoints, largest first. Type, section padding and most gaps are already
+   fluid via clamp(), so these only handle the changes clamp cannot express —
+   column counts, stacking order, and swapping desktop chrome for phone chrome.
+
+     lg   ≤1200px   small laptops — tighten the widest columns
+     lg   ≤1080px   inline nav gives way to the drawer
+     md   ≤940px    two-column sections stack
+     sm   ≤760px    phone chrome: sticky bar, collapsed header
+     sm   ≤680px    stat row reflows on its own
+     xs   ≤560px    single column throughout
+     xs   ≤400px    smallest phones
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  /* Sticky offset follows the shorter stuck header. */
+  .reviews__aside {
+    top: 96px;
+  }
+
+  .ftr__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.6fr);
+    gap: clamp(24px, 3vw, 38px);
+  }
+}
+
+@media (max-width: 1080px) {
+  /* Burger appears at the same width the inline nav disappears, otherwise the
+     section links are unreachable between 761px and 1080px. */
+  .hdr__nav {
+    display: none;
+  }
+
+  /* The nav is hidden but still in the DOM, so `.hdr__nav + .hdr__actions`
+     kept zeroing the auto margin that pushes the actions to the right edge —
+     the phone and burger bunched up beside the logo with the whole right half
+     of the bar left empty. Hand the margin back once the nav is gone. */
+  .hdr__nav + .hdr__actions {
+    margin-left: auto;
+  }
+
+  .hdr__burger {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    transition:
+      background 0.3s var(--ease-soft),
+      border-color 0.3s var(--ease-soft);
+  }
+
+  .hdr__burger:hover {
+    background: var(--gold-050);
+    border-color: var(--gold-300);
+  }
+
+  .drawer {
+    display: block;
+  }
+
+  /* Tablet footer: brand and quick links share the first row, and the clinics
+     take the whole second row. Left in the half-width middle column they were
+     too narrow for two address blocks, so the branches — and their maps —
+     stacked into a very tall column. */
+  .ftr__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.46fr);
+  }
+
+  .ftr__brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ftr__links {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ftr__branches {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-top: clamp(24px, 3vw, 34px);
+    border-top: 1px solid var(--f-line);
+  }
+
+  /* Three services across leaves them too narrow once the drawer appears. */
+  .services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking__inner {
+    gap: clamp(30px, 4vw, 46px);
+  }
+}
+
+/* Booking and About keep their two-column composition through the tablet band
+   — copy on one side, form or panel on the other. Only the ratios and the gap
+   tighten; they do not stack until phone width. */
+@media (min-width: 761px) and (max-width: 940px) {
+  .booking__inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 3.2vw, 38px);
+  }
+
+  .about__inner {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(26px, 3.4vw, 44px);
+  }
+
+  /* The card loses most of its side padding to the narrower column, so the
+     two-up name/phone row needs a tighter gutter to stay comfortable. */
+  .booking__card {
+    padding: clamp(20px, 2.6vw, 28px);
+  }
+
+  .form__row {
+    gap: 13px;
+  }
+
+  .about__panel {
+    padding: clamp(22px, 2.8vw, 30px);
+  }
+
+  /* The badge overhangs the panel by 18px on desktop. With the tablet gap down
+     to ~26px that would leave it almost touching the copy column. */
+  .about__stat {
+    right: -4px;
+    bottom: -16px;
+    padding: 14px 18px;
+  }
+}
+
+@media (max-width: 940px) {
+  .why__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trust__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .trust__item:nth-child(3) {
+    border-right: 0;
+  }
+
+  /* Reviews stack, so the score panel stops sticking beside the list. The
+     measure is held for the same reason as About — full-width review bodies
+     run far past a comfortable line length. */
+  .reviews__inner {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .reviews__aside {
+    position: static;
+    text-align: center;
+  }
+
+  .reviews__aside .score {
+    justify-content: center;
+  }
+
+  .reviews__aside .reviews__intro {
+    max-width: 56ch;
+    margin-inline: auto;
+  }
+
+  /* The FAQ column no longer needs its own narrower measure. */
+  .faq__inner {
+    max-width: none;
+  }
+}
+
+/* Tablet only: once the score panel sits above the list rather than beside it,
+   the full width is free — so reviews pair up two to a row instead of running
+   as one long column. Floor at 561px keeps phones on the single-column list. */
+@media (min-width: 561px) and (max-width: 940px) {
+  .reviews__inner {
+    max-width: 900px;
+  }
+
+  .reviews__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(22px, 3.2vw, 36px);
+  }
+
+  /* The list's rhythm comes from a rule under each item. In two columns the
+     first row needs no top padding and the last row no rule, so the block
+     still closes cleanly. */
+  .rev:nth-child(-n + 2) {
+    padding-top: 0;
+  }
+
+  .rev:nth-last-child(-n + 2) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Phone width is where the two-column sections finally stack. */
+  .booking__inner,
+  .about__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Stacked, the copy and the form both inherit the full section width and the
+     block reads as a lot of type against a lot of empty right margin. Holding
+     the column to a comfortable measure fixes that without centring a form —
+     labels and fields stay left-aligned, which is how forms should read. */
+  .booking__inner {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .about__media {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .about__copy {
+    text-align: center;
+  }
+
+  /* Centred over the full section width the paragraphs run long. Holding them
+     to a measure is what keeps centred copy readable. */
+  .about__copy > p,
+  .about__sub {
+    max-width: 62ch;
+    margin-inline: auto;
+  }
+
+  .about__pillars {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .about__pillars li {
+    text-align: left;
+  }
+
+  .about__stat {
+    right: 14px;
+  }
+
+  /* The Book CTA goes; the number stays. An unlabelled handset icon tells
+     nobody what it dials, and the phone number is the single most useful
+     thing a clinic header can carry on a phone — so the pill keeps its
+     number and gives up size instead. */
+  .hdr__cta {
+    display: none;
+  }
+
+  .hdr__phone {
+    gap: 7px;
+    padding: 5px 12px 5px 5px;
+  }
+
+  .hdr__phone-num {
+    font-size: 0.82rem;
+  }
+
+  .hdr__inner,
+  .hdr.is-stuck .hdr__inner {
+    height: 68px;
+    gap: 10px;
+  }
+
+  .hdr__logo img {
+    height: 46px;
+  }
+
+  /* The hero owns its own spacing and breakpoints — see hero/hero.css. */
+
+  .action-bar {
+    display: flex;
+  }
+
+  /* Clear the sticky call/book bar so the legal line is never covered. */
+  .ftr {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .booking__card {
+    padding: 22px 18px 26px;
+  }
+
+  .services__cta {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .services__cta .btn {
+    width: 100%;
+  }
+
+  /* One column, top to bottom. The tablet rule above pins brand and links to
+     `grid-row: 1`, and clearing only the column left them both still claiming
+     that row — grid then invented a second column to hold them, which is why
+     the brand text squeezed into a narrow strip with a void beside it. Every
+     placement has to be handed back, not just the column. */
+  .ftr__top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ftr__brand,
+  .ftr__links,
+  .ftr__branches {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  /* Quick links ahead of the clinics: two embedded maps otherwise push them
+     past the end of a very long scroll. */
+  .ftr__links {
+    order: 1;
+  }
+
+  .ftr__branches {
+    order: 2;
+  }
+
+  .ftr__links ul {
+    grid-template-columns: repeat(2, auto);
+  }
+
+  /* Centred on phones, matching the legal line below. Full-width in a single
+     column, a left-ragged address block with its map thumbnail tucked under
+     the left edge reads as misaligned rather than as a column. Centring the
+     whole branch — heading, lines and map — gives it an axis to sit on. */
+  .ftr__branch {
+    text-align: center;
+  }
+
+  .ftr__branch strong {
+    justify-content: center;
+  }
+
+  .ftr__branch-map {
+    margin-inline: auto;
+  }
+
+  .ftr__legal {
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Sections lose a chunk of vertical air — clamp's floor is still generous
+     for a viewport this short. */
+  .section {
+    padding-block: clamp(50px, 8vw, 72px);
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+
+  .qa__q {
+    padding: 17px 16px;
+    gap: 12px;
+  }
+
+  .qa.is-open .qa__panel > p {
+    padding-bottom: 18px;
+  }
+
+  .overlay {
+    padding: 14px;
+  }
+
+  /* One footer column, so the thumbnail can use the full measure. */
+  .ftr__branch-map {
+    max-width: 320px;
+  }
+
+  .ftr__branch-grid {
+    gap: 22px;
+  }
+}
+
+/* Five stats in a row stop being readable well before the page reaches phone
+   width, so the trust bar becomes a tile grid here rather than at 560. */
+@media (max-width: 680px) {
+  .trust__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .trust__item {
+    border-right: 0;
+    padding: 14px 6px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+
+  /* Odd one out spans the full width instead of leaving a hole. */
+  .trust__item:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .rev__badge {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Two badges side by side leave the clinic name wrapping mid-word at this
+     width — one per row keeps each on a single line. */
+  .badges {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* …except in the popup, which is the one place height costs more than a
+     little air. "Mylapore" and "Velachery" are both short enough to hold a
+     line at half this width, and the pair saves a whole field's height. */
+  .invite .badges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .invite .badge {
+    gap: 8px;
+    padding: 9px 10px;
+  }
+
+  .invite .badge__text strong {
+    font-size: 0.86rem;
+  }
+
+  .invite .badge__text small {
+    font-size: 0.68rem;
+  }
+
+  /* The date field pushed this card past a phone viewport again, so the last
+     of the reassurance copy goes. The ✕ in the corner already closes the card,
+     which is what the dismiss link duplicated; the sub-line repeats what the
+     submit button and the confidentiality note both already say. */
+  .invite__sub,
+  .invite__dismiss {
+    display: none;
+  }
+
+  .invite .form {
+    gap: 9px;
+  }
+
+  .invite h3 {
+    font-size: 1.08rem;
+  }
+
+  .invite .eyebrow {
+    margin-bottom: 9px;
+  }
+
+  .services__grid,
+  .why__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Long CTA labels must wrap rather than run past the viewport. */
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .btn--lg {
+    padding: 15px 24px;
+    font-size: 0.95rem;
+  }
+
+  .rev__head {
+    gap: 11px;
+  }
+
+  .rev__avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .rev__text {
+    line-height: 1.72;
+  }
+
+  .booking__call .btn,
+  .ftr__phone {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* The phone goes full width here, and the address centres under it to sit on
+     the same axis as the branch blocks below. */
+  .ftr__contact {
+    align-items: stretch;
+  }
+
+  .ftr__mail {
+    justify-content: center;
+  }
+
+  .faq__cta .btn,
+  .reviews__aside .btn {
+    width: 100%;
+  }
+
+  .score {
+    padding: 16px 18px;
+  }
+
+  .score__value {
+    font-size: 2.4rem;
+  }
+
+  .about__stat {
+    right: 10px;
+    bottom: -16px;
+    padding: 14px 18px;
+  }
+
+  .about__stat strong {
+    font-size: 1.8rem;
+  }
+
+  /* xs — the card takes the width it is given. The overlay's 20px gutter is
+     the only margin left, so nothing about the form has room to breathe
+     sideways and the savings have to come out of the vertical spacing. */
+  .invite,
+  .call {
+    max-width: none;
+  }
+
+  .invite {
+    padding: 20px 18px 22px;
+  }
+
+  /* Clears the close button in its corner. */
+  .invite h3 {
+    padding-right: 40px;
+    font-size: 1.14rem;
+  }
+
+  .invite .eyebrow {
+    margin-bottom: 11px;
+  }
+
+  .invite__sub {
+    margin: 7px 0 14px;
+  }
+
+  .invite .form {
+    gap: 11px;
+  }
+
+  .invite__dismiss {
+    margin-top: 12px;
+  }
+
+  .overlay {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Genuinely out of room: logo, an 11-character number and a burger will not
+     share this width. The number drops to the bare ring here, and stays one
+     tap away in the sticky bar at the bottom of the screen. */
+  .hdr__phone-num {
+    display: none;
+  }
+
+  .hdr__phone {
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+
+  .hdr__phone:hover {
+    background: none;
+    box-shadow: none;
+  }
+
+  .hdr__phone-ring {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Smallest phones — the popup gives up its last margin and the headline
+     drops to two lines so the submit button stays above the fold. */
+  .overlay {
+    padding: 10px;
+  }
+
+  .invite {
+    padding: 18px 15px 20px;
+  }
+
+  .invite h3 {
+    font-size: 1.06rem;
+  }
+
+  .invite__sub {
+    font-size: 0.82rem;
+  }
+
+  .action-bar {
+    gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .action-bar__btn {
+    padding: 12px 8px;
+    font-size: 0.86rem;
+  }
+
+  .action-bar__btn--call {
+    flex: 0 0 32%;
+  }
+
+  .trust__value {
+    font-size: 1.28rem;
+  }
+
+  .trust__label {
+    font-size: 0.71rem;
+  }
+
+  .qa__q {
+    font-size: 0.93rem;
+    padding: 15px 14px;
+  }
+
+  .qa__panel > p {
+    padding-inline: 14px;
+  }
+
+  .booking__card {
+    padding: 20px 14px 24px;
+  }
+
+  .ftr .shell {
+    padding-inline: 18px;
+  }
+}

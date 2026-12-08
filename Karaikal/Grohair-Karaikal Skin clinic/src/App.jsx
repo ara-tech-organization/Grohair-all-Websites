@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Routes, Route, useParams } from 'react-router-dom'
+import { Routes, Route, useParams, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import BeforeAfterSection from './components/BeforeAfterSection'
@@ -104,6 +104,7 @@ function App() {
     <Routes>
       <Route path="/thankyou" element={<ThankYou />} />
       <Route path="/:section?" element={<Home />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }
