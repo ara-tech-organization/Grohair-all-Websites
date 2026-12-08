@@ -1,0 +1,130 @@
+.container {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fef9f9 0%, #fff 50%, #fef5f5 100%);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.checkmark {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #d32f2f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #d32f2f;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+  animation: fadeInUp 0.6s ease-out 0.2s backwards;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #555;
+  margin: 0 0 10px 0;
+  line-height: 1.6;
+  animation: fadeInUp 0.6s ease-out 0.3s backwards;
+}
+
+.description {
+  font-size: 15px;
+  color: #888;
+  margin: 0 0 40px 0;
+  max-width: 450px;
+  line-height: 1.6;
+  animation: fadeInUp 0.6s ease-out 0.4s backwards;
+}
+
+.backButton {
+  background: #d32f2f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  animation: fadeInUp 0.6s ease-out 0.5s backwards;
+}
+
+.backButton:hover {
+  background: #b71c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(211, 47, 47, 0.4);
+}
+
+.backButton:active {
+  transform: translateY(0);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkmark {
+    width: 70px;
+    height: 70px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .backButton {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+}

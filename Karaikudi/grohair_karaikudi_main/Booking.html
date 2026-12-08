@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced GroHair and GloSkin</title>
+   <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TG4VH8F8');</script>
+<!-- End Google Tag Manager -->
+
+    <link rel="shortcut icon" href="./img/hair.png" type="image/x-icon" />
+    <link rel="stylesheet" href="styles/style.css?v=20260922e" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Toastify CSS -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+        <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js"
+      );
+      fbq("init", "1101899361295319");
+      fbq("track", "PageView");
+    </script>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=1101899361295319&ev=PageView&noscript=1"
+      />
+    </noscript>
+    <!-- End Meta Pixel Code -->
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js"
+      );
+      fbq("init", "1142570597698056");
+      fbq("track", "PageView");
+    </script>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=1142570597698056&ev=PageView&noscript=1"
+      />
+    </noscript>
+    <!-- End Meta Pixel Code -->
+  </head>
+
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TG4VH8F8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-consent" id="cookieConsent">
+      <div class="cookie-consent-inner">
+        <p class="cookie-consent-text">
+          We use cookies to enhance your browsing experience, analyze site
+          traffic and personalize content. Read our
+          <a href="cookie-policy.html">Cookie Policy</a> to learn more about
+          how we use cookies.
+        </p>
+        <div class="cookie-consent-actions">
+          <button type="button" class="cookie-btn cookie-btn-reject" id="cookieRejectBtn">Reject</button>
+          <button type="button" class="cookie-btn cookie-btn-customize" id="cookieCustomizeBtn">Customize</button>
+          <button type="button" class="cookie-btn cookie-btn-accept" id="cookieAcceptBtn">Accept</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var CONSENT_KEY = "grohairCookieConsent";
+        var banner = document.getElementById("cookieConsent");
+        if (!banner) return;
+
+        var hasConsent = false;
+        try {
+          hasConsent = !!localStorage.getItem(CONSENT_KEY);
+        } catch (e) {}
+
+        if (!hasConsent) {
+          window.requestAnimationFrame(function () {
+            banner.classList.add("show");
+          });
+        }
+
+        document.getElementById("cookieRejectBtn").addEventListener("click", function () {
+          try {
+            localStorage.setItem(CONSENT_KEY, "rejected");
+          } catch (e) {}
+          banner.classList.remove("show");
+        });
+
+        document.getElementById("cookieAcceptBtn").addEventListener("click", function () {
+          try {
+            localStorage.setItem(CONSENT_KEY, "accepted");
+          } catch (e) {}
+          window.location.href = "/cookie-policy.html";
+        });
+
+        document.getElementById("cookieCustomizeBtn").addEventListener("click", function () {
+          window.location.href = "/cookie-policy.html";
+        });
+      })();
+    </script>
+
+    <!-- Fixed Header Wrapper -->
+    <div class="fixed-header-wrapper">
+      <!-- Top Header -->
+      <!-- Top Header -->
+      <div class="top-header">
+        <div class="left-contact">
+          <i class="fas fa-envelope"></i>adgrohairgloskinkaraikudi@gmail.com
+          &nbsp; | &nbsp; <i class="fas fa-phone"></i> +91 95751 56789
+        </div>
+        <div class="social-icons">
+          <a href="https://instagram.com" target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="https://facebook.com" target="_blank"
+            ><i class="fab fa-facebook"></i
+          ></a>
+          <a href="https://youtube.com" target="_blank"
+            ><i class="fab fa-youtube"></i
+          ></a>
+        </div>
+      </div>
+
+      <!-- Main Header -->
+      <header class="main-header">
+        <div class="logo">
+          <img src="./img/Logo-1.jpeg" alt="Logo" width="180px" />
+        </div>
+
+        <!-- Centered Nav -->
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="service.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="Booking.html" class="btn-book mobile-only">Book Now</a>
+        </nav>
+
+        <!-- Book Now Button (Desktop Only) -->
+        <div class="book-now desktop-only">
+          <a href="Booking.html" class="btn-book">Book Now</a>
+        </div>
+
+        <!-- Hamburger Icon (for mobile) -->
+        <div class="hamburger" id="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </header>
+    </div>
+    <div class="book-top-tag">
+      <span>Appointment</span>
+      <h1>Book An Appointment</h1>
+    </div>
+
+    <section class="container book-section">
+      <div class="book-form-wrapper">
+        <h2>Book Your Appointment</h2>
+        <form id="contactForm" class="book-form">
+          <input
+            type="text"
+            class="book-input"
+            name="firstName"
+            placeholder="First Name"
+            required
+          />
+          <input
+            type="text"
+            class="book-input"
+            name="lastName"
+            placeholder="Last Name"
+            required
+          />
+
+          <input
+            type="email"
+            class="book-input"
+            name="email"
+            placeholder="Your Email"
+            required
+          />
+          <input
+            type="text"
+            name="phone"
+            id="mobile"
+            class="book-input"
+            placeholder="Phone Number"
+            required
+          />
+          <input
+            type="date"
+            class="book-input"
+            name="date"
+            id="appointmentDate"
+            required
+          />
+          <input
+            type="text"
+            class="book-input"
+            name="city"
+            placeholder="City*"
+            required;
+          />
+
+          <select class="book-select" name="timeSlot" required>
+            <option value="" disabled selected>Select Time Slot</option>
+            <option value="10-11">10:00 AM - 11:00 AM</option>
+            <option value="11-12">11:00 AM - 12:00 PM</option>
+            <option value="12-13">12:00 PM - 1:00 PM</option>
+            <option value="13-14">1:00 PM - 2:00 PM</option>
+            <option value="14-15">2:00 PM - 3:00 PM</option>
+            <option value="15-16">3:00 PM - 4:00 PM</option>
+            <option value="16-17">4:00 PM - 5:00 PM</option>
+            <option value="17-18">5:00 PM - 6:00 PM</option>
+          </select>
+
+          <select class="book-select" name="treatment" required>
+            <option value="" disabled selected>Select Treatment</option>
+            <option value="facial">Facial</option>
+            <option value="hair">Hair</option>
+            <option value="skin">Skin</option>
+          </select>
+
+          <div class="book-button-wrapper">
+            <button type="submit" class="book-btn">Book Appointment</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- Footer starts -->
+    <section class="grofooter-section">
+      <div class="grofooter-container">
+        <!-- Column 1: Logo + Tagline -->
+        <div class="grofooter-brand">
+          <img
+            src="./img/Logo-1.jpeg"
+            alt="GroHair Logo"
+            class="grofooter-logo"
+          />
+          <p class="grofooter-tagline">
+            Reveal your best self with advanced hair and skin treatments
+            tailored just for you.<br />Schedule your consultation now!
+          </p>
+        </div>
+
+        <!-- Column 2: Contact -->
+        <div class="grofooter-contact">
+          <h3 class="grofooter-heading">Contact</h3>
+          <p>
+            KO City Tower,<br />
+            18, 7th St, TT Nagar, Sekkalai, Karaikudi, Tamil Nadu 630001
+          </p>
+
+          <div class="grofooter-contact-line">
+            <span class="grofooter-icon">📞</span>
+            <a href="tel:+919575156789" class="grofooter-link"
+              >(+91)95751 56789</a
+            >
+          </div>
+
+          <div class="grofooter-contact-line">
+            <span class="grofooter-icon">📧</span>
+            <a href="mailto:karaikudi@adgrohair.com" class="grofooter-link">
+              adgrohairgloskinkaraikudi@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div class="grofooter-links">
+          <h3 class="grofooter-heading">Quick Links</h3>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="service.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <!-- <a href="#">Testimonials</a> -->
+          <!-- <a href="#">FAQs</a> -->
+        </div>
+
+        <!-- Column 4: Legal -->
+        <div class="grofooter-legal">
+          <h3 class="grofooter-heading">Legal</h3>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-conditions.html">Terms &amp; Conditions</a>
+          <a href="refund-cancellation-policy.html">Refund &amp; Cancellation Policy</a>
+          <a href="cookie-policy.html">Cookie Policy</a>
+        </div>
+
+        <!-- Column 5: Locations (Map Embed) -->
+        <div class="grofooter-map">
+          <h3 class="grofooter-heading">Locations</h3>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3554.911246674422!2d78.77599377450929!3d10.074092171756496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00679fa500a599%3A0x879cac9abb79079c!2sAdvanced%20GroHair%20%26%20GloSkin%20-%20Karaikudi!5e1!3m2!1sen!2sin!4v1750762336468!5m2!1sen!2sin"
+            width="100%"
+            height="200"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <div class="grofooter-bottom">
+      <p>
+        &copy; <span id="currentYear"></span> Advanced GroHair & GloSkin. All
+        rights reserved. Website created by
+        <a
+          href="https://discovertechnologies.co/"
+          target="_blank"
+          class="ara-link"
+        >
+          ARA Discover Technologies - A unit of ARA Discoveries Pvt. Ltd.
+        </a>
+      </p>
+    </div>
+
+    <!-- ✅ Toastify JS -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="./js/custom-select.js"></script>
+    <script>
+      // Toastify show function
+      function showToast(message, isError = false) {
+        Toastify({
+          text: message,
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          close: true,
+          backgroundColor: isError ? "#EA2127" : "#4BB543",
+          stopOnFocus: true,
+        }).showToast();
+      }
+
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const form = e.target;
+
+          const data = {
+            name: `${form.firstName.value.trim()} ${form.lastName.value.trim()}`.trim(),
+            email: form.email.value.trim(),
+            phone: form.phone.value.trim(),
+            date: form.date.value,
+            time: form.timeSlot.value,
+            treatment: form.treatment.value,
+            message: `City: ${form.city.value.trim()}`,
+            source: "Booking Page",
+          };
+          console.log("📤 Data being sent to server:", data);
+          // Basic validation before sending (optional)
+          if (
+            !data.name ||
+            !data.phone ||
+            !data.date ||
+            !data.time ||
+            !data.treatment
+          ) {
+            showToast("Please fill in all fields.", true);
+            return;
+          }
+
+          try {
+            const response = await fetch("/api/email.php", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(data),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              showToast("Appointment booked successfully!");
+              setTimeout(() => {
+                window.location.href = "thankyou.html";
+              }, 1500);
+              form.reset();
+            } else {
+              showToast("Error: " + result.message, true);
+            }
+          } catch (error) {
+            console.error("Network error:", error);
+            showToast("Something went wrong. Please try again.", true);
+          }
+        });
+    </script>
+
+    <!-- Footer End -->
+  </body>
+</html>
