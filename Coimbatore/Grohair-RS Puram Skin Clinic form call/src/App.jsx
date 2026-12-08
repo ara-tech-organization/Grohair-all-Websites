@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Routes, Route, useNavigate } from 'react-router-dom'
+import { Routes, Route, useNavigate, Navigate } from 'react-router-dom'
 import './App.css'
 import logo from './assets/logo.jpg'
 import heroBg from './assets/hero-bg.jpg'
@@ -641,6 +641,7 @@ function App() {
     <Routes>
       <Route path="/" element={<MainPage />} />
       <Route path="/thank-you" element={<ThankYou />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

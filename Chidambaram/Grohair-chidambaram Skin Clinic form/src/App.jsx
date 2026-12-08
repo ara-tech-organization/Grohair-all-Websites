@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { Routes, Route, useNavigate, useLocation } from 'react-router-dom'
+import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import './App.css'
 import logoHeader from './assets/logo-header.png'
 import footerLogo from './assets/footer-logo.png'
@@ -848,6 +848,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/thank-you" element={<ThankYou />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

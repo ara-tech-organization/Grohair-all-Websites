@@ -29,6 +29,8 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      # SPA fallback: GitHub Pages serves 404.html for unknown paths (e.g. /thank-you on refresh)
+      - run: cp dist/index.html dist/404.html
 
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
