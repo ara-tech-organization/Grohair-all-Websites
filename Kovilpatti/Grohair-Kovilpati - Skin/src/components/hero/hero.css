@@ -1,0 +1,663 @@
+/* ==========================================================================
+   HERO — dark ground, gold light
+   No artwork behind the copy: the hero's picture is the before/after frame in
+   the second column, and everything behind it is a deep warm ground with two
+   blurred gold blooms, all drawn in CSS with no image request.
+
+   The section is the page's one dark surface, so it carries its own palette
+   rather than borrowing the light one. Every colour the hero sets comes from
+   these tokens — change them here and the whole section follows.
+   ========================================================================== */
+
+.hero {
+  /* Local alias; the stack itself is the page-wide display face. */
+  --serif: var(--font-display);
+
+  /* Warm near-black, deliberately not navy — it is --ink taken darker, so the
+     hero reads as the same brand at low key rather than a different one. */
+  --hero-bg: #1a0a0b;
+  --hero-lift: #2b1011;
+  --hero-ink: #fff8f8;
+  --hero-soft: rgba(255, 248, 248, 0.74);
+  --hero-muted: rgba(255, 248, 248, 0.48);
+  --hero-line: rgba(242, 87, 92, 0.28);
+  /* The print in the frame stays paper — it is a photograph, not chrome. */
+  --paper: #fefefe;
+
+  position: relative;
+  /* Height comes from the copy and the frame beside it. */
+  min-height: min(94svh, 880px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--hero-ink);
+  background: linear-gradient(158deg, var(--hero-lift) 0%, var(--hero-bg) 46%, #0f0506 100%);
+  /* Top clears the 84px fixed header. */
+  padding-block: clamp(116px, 13vh, 168px) clamp(76px, 11vh, 124px);
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+}
+
+/* Two gold blooms. They carry far more weight on a dark ground than they did
+   on paper — on cream they were a tint, here they are the section's light. */
+.hero::before {
+  width: clamp(300px, 38vw, 560px);
+  height: clamp(300px, 38vw, 560px);
+  top: -14%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(237, 34, 41, 0.3) 0%, transparent 70%);
+}
+
+.hero::after {
+  width: clamp(220px, 30vw, 440px);
+  height: clamp(220px, 30vw, 440px);
+  right: -5%;
+  bottom: -12%;
+  background: radial-gradient(circle, rgba(201, 128, 131, 0.22) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   GRID
+   ========================================================================== */
+
+/* Wider than the page's 1200px shell but still centred and capped — with no
+   full-bleed artwork left to measure against, the copy and the frame are a
+   pair of columns and want a reading width, not the raw viewport. */
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  /* 1400px with even columns left a wide dead band down the middle: the copy
+     stops at its 62ch measure and the frame is only ~380px, so both columns
+     were far wider than the content inside them. Capping the section tighter
+     and sizing the second column to the frame itself closes that gap. */
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+/* Measured on the credentials line, the copy's widest child. The old 38vw cap
+   existed to keep every line off the artwork; with the artwork gone, the grid
+   column is the only constraint that matters. */
+.hero__copy {
+  max-width: 62ch;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  margin-bottom: clamp(20px, 2.4vw, 28px);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hero-line);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+/* ---------- Headline ---------- */
+
+.hero__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  /* Sized so "Kovilpatti's Trusted" holds one line in this column. Poppins is
+     considerably wider per character than the serif this was first cut for,
+     so the ceiling drops accordingly — at the old 4.5rem the longest line
+     overran the column and the reveal mask clipped it. */
+  font-size: clamp(1.85rem, 3.1vw, 3.5rem);
+  /* Tight, but not airless. At 1.07 the ascenders of one line very nearly met
+     the descenders of the one above; this keeps the three lines reading as a
+     single headline while giving each room to be its own line. */
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  color: var(--hero-ink);
+}
+
+.hero__line {
+  display: block;
+  /* Clips the rise so each line emerges from behind the one above. */
+  overflow: hidden;
+  padding-bottom: 0.05em;
+  /* A hair of end padding, pulled back out of the layout: the mask would
+     otherwise shave the side bearing off the last letter of a line. */
+  padding-inline-end: 0.06em;
+  margin-inline-end: -0.06em;
+}
+
+.hero__line-inner {
+  display: block;
+  will-change: transform, filter, opacity;
+}
+
+.hero__word + .hero__word {
+  margin-left: 0.22em;
+}
+
+/* Upright. The gold gradient and the extra weight carry the emphasis on their
+   own — Poppins is a geometric sans, and slanting it reads as a wobble in an
+   otherwise very level line rather than as stress. */
+.hero__word.is-accent {
+  font-weight: 600;
+  /* Lifted well above the page's gold ramp: --champ-700 and --gold-600 are
+     mid-tones tuned for cream and all but disappear against this ground. */
+  background: linear-gradient(104deg, var(--gold-400), var(--gold-300) 46%, var(--gold-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Credentials — three self-contained pills rather than one pipe-separated
+   run. Each carries its own outline, so the group reflows to two lines at
+   narrow widths without any dangling separator or ragged break. */
+.hero__sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(26px, 3vw, 36px);
+  font-size: clamp(0.76rem, 0.82vw, 0.86rem);
+  font-weight: 500;
+  color: var(--hero-soft);
+}
+
+.hero__sub-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: var(--r-full);
+  /* A lift off the ground rather than a tint over it — glass that brightens
+     is what reads as raised on a dark surface. */
+  background: rgba(255, 248, 248, 0.05);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  box-shadow: inset 0 0 0 1px var(--hero-line);
+  white-space: nowrap;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+/* Gold bead marking each credential. */
+.hero__sub-item::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(130deg, var(--gold-600), var(--gold-400));
+}
+
+.hero__sub-item:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(242, 87, 92, 0.7);
+}
+
+.hero__lede {
+  /* Wide enough to hold this paragraph in three lines rather than four —
+     Poppins runs narrower per ch than the cap implies, and the fourth line
+     carried only a few words. */
+  max-width: 54ch;
+  margin-top: clamp(22px, 2.6vw, 30px);
+  font-size: clamp(0.92rem, 0.95vw, 1rem);
+  line-height: 1.7;
+  color: var(--hero-soft);
+}
+
+/* ---------- Magnetic CTAs ---------- */
+
+.hero__ctas {
+  display: flex;
+  /* One row — the pair reads as a single decision, not a stack. */
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(30px, 3.4vw, 42px);
+}
+
+.mbtn {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  border-radius: var(--r-full);
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease);
+}
+
+/* The same lift the page's other buttons use, in place of the pointer-driven
+   lean these carried before. */
+.mbtn:hover {
+  transform: translateY(-2px);
+}
+
+.mbtn:active {
+  transform: translateY(0);
+}
+
+.mbtn__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+  padding: 14px 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.mbtn__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  transition:
+    transform 0.5s var(--ease),
+    background 0.4s var(--ease-soft);
+}
+
+/* Same fill as every other CTA on the page — see --grad-cta in index.css. */
+.mbtn--solid {
+  color: var(--cta-ink);
+  background: var(--grad-cta);
+  background-size: 200% 100%;
+  box-shadow: 0 16px 38px -16px rgba(143, 20, 27, 0.6);
+  transition:
+    background-position 0.8s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+.mbtn--solid:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 22px 48px -16px rgba(143, 20, 27, 0.76);
+}
+
+.mbtn--solid .mbtn__icon {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Only the trailing arrow spins — rotating the phone glyph would read as a
+   glitch rather than a flourish. */
+.mbtn:hover .mbtn__icon:not(.mbtn__icon--lead) {
+  transform: rotate(45deg);
+}
+
+.mbtn--solid:hover .mbtn__icon {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+/* Light sweep across the solid CTA. */
+.mbtn--solid::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -55%;
+  width: 42%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.85s var(--ease);
+}
+
+.mbtn--solid:hover::after {
+  left: 130%;
+}
+
+/* Outlined, not filled. The page's .btn--outline is a light gold plate, which
+   on this ground would read as a second solid CTA competing with the first —
+   here the secondary action is a gold rule around the dark surface itself. */
+.mbtn--glass {
+  color: var(--gold-300);
+  background: rgba(255, 248, 248, 0.04);
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 0 0 1.5px rgba(242, 87, 92, 0.42);
+  transition:
+    color 0.35s var(--ease-soft),
+    background 0.4s var(--ease-soft),
+    box-shadow 0.45s var(--ease);
+}
+
+.mbtn--glass:hover {
+  color: var(--gold-200);
+  background: rgba(255, 248, 248, 0.09);
+  box-shadow: inset 0 0 0 1.5px rgba(242, 87, 92, 0.85);
+}
+
+/* ==========================================================================
+   BEFORE / AFTER SHOWCASE
+   A framed print in the hero's second column, cycling through real cases.
+   Everything gold lives in the frame, the brackets and the sweep — never on
+   the photograph.
+   ========================================================================== */
+
+.hero__showcase {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Fills its column rather than sitting inside it at a fixed width — the column
+   is already sized to the frame, so any cap here would only reopen the gap. */
+.ba {
+  position: relative;
+  width: 100%;
+}
+
+/* Warm bloom under the stack, so the frame sits in light rather than on a
+   flat field. Sized past the print and blurred beyond its own edges. */
+.ba::before {
+  content: '';
+  position: absolute;
+  inset: 6% -12% -8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(237, 34, 41, 0.4), transparent 72%);
+  filter: blur(38px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Two frames fanned behind the print. Rotation only — no content — so they
+   cost nothing and read as the rest of the case files underneath. Barely
+   there: at the light theme's 55% white they read as bright slabs on this
+   ground rather than as paper stacked under the print. */
+.ba__ghost {
+  position: absolute;
+  border-radius: 22px;
+  background: rgba(255, 248, 248, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(242, 87, 92, 0.2);
+  pointer-events: none;
+}
+
+.ba__ghost--1 {
+  inset: 12px -8px -8px 11px;
+  transform: rotate(1.6deg);
+  z-index: 1;
+}
+
+.ba__ghost--2 {
+  inset: 24px -15px -15px 22px;
+  transform: rotate(3.2deg);
+  z-index: 0;
+}
+
+.ba__frame {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 4 / 5;
+  /* Explicit, so the ratio always has a definite width to resolve against —
+     the frame carries no intrinsic size of its own. */
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(170deg, var(--paper), #fbefef);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(242, 87, 92, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 40px 90px -34px rgba(0, 0, 0, 0.7);
+}
+
+/* `contain`, not `cover` — each source is a before/after collage, and a crop
+   would cut into the comparison itself. */
+.ba__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.85s var(--ease-soft),
+    transform 1.5s var(--ease);
+}
+
+.ba__shot.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.ba__stamp {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 6px 12px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(201, 128, 131, 0.45);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--champ-800);
+}
+
+.ba__stamp i {
+  margin-inline: 3px;
+  font-style: normal;
+  color: var(--gold-600);
+}
+
+/* Gold line that travels down the print once on every change of case — the
+   detail that makes the swap read as a reveal rather than a slideshow. */
+.ba__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 4;
+  background: linear-gradient(90deg, transparent, rgba(215, 25, 32, 0.85), transparent);
+  animation: ba-scan 1.5s var(--ease-soft) 1;
+  pointer-events: none;
+}
+
+@keyframes ba-scan {
+  from {
+    top: -2%;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  to {
+    top: 102%;
+    opacity: 0;
+  }
+}
+
+/* Grounds the caption without tinting the photograph above it. */
+.ba__vignette {
+  position: absolute;
+  inset: auto 0 0;
+  height: 34%;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(28, 17, 18, 0.5), transparent);
+  pointer-events: none;
+}
+
+.ba__caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fffaf0;
+  text-shadow: 0 1px 10px rgba(28, 17, 18, 0.5);
+}
+
+.ba__dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-400);
+}
+
+/* Corner brackets, set outside the frame. A mount, not a viewfinder. */
+.ba__edge {
+  position: absolute;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--gold-500);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.ba__edge--tl {
+  top: -6px;
+  left: -6px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.ba__edge--tr {
+  top: -6px;
+  right: -6px;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.ba__edge--br {
+  right: -6px;
+  bottom: -6px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.ba__edge--bl {
+  bottom: -6px;
+  left: -6px;
+  border-right: 0;
+  border-top: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE — a distinct mobile composition, not a squeezed desktop
+   ========================================================================== */
+
+/* md / sm / xs — the frame moves under the copy rather than beside it, and
+   the section becomes a single centred column. */
+/* The frame has a floor of its own (the ghosts fan out past it), so the copy
+   gives up the width rather than squeezing the picture. */
+@media (max-width: 1180px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: clamp(24px, 3vw, 40px);
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero {
+    min-height: 0;
+    align-items: flex-start;
+    padding-block: clamp(96px, 13vh, 128px) clamp(48px, 9vh, 88px);
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 52px);
+  }
+
+  .hero__copy {
+    max-width: 100%;
+  }
+
+  /* Centred once stacked — left-aligned under full-width copy it read as a
+     stray element rather than the section's picture. Capped, because a frame
+     stretched to a tablet's full width dwarfs the copy above it. */
+  .hero__showcase {
+    justify-content: center;
+  }
+
+  .ba {
+    width: min(100%, 380px);
+  }
+}
+
+/* The sticky action bar is on screen from the first frame at this width, so
+   the hero has to end above it — otherwise the trust strip sits underneath. */
+@media (max-width: 760px) {
+  .hero {
+    padding-bottom: calc(clamp(48px, 8vh, 88px) + 72px);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding-top: clamp(88px, 12vh, 108px);
+  }
+
+  .hero__title {
+    font-size: clamp(1.72rem, 7.6vw, 2.3rem);
+  }
+
+  /* Below this the pair genuinely cannot share a line. */
+  .hero__ctas {
+    flex-wrap: wrap;
+  }
+
+  .mbtn {
+    flex: 1 1 100%;
+  }
+
+  .mbtn__inner {
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* The ghost frames fan outward; at the narrowest widths that overhang is
+     what would push the section into a horizontal scroll. */
+  .ba {
+    width: min(100%, 300px);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mbtn--solid::after {
+    display: none;
+  }
+
+  /* The showcase stops cycling in JS; this stops the fade with it, so the
+     first case simply sits there. */
+  .ba__shot {
+    transition: none;
+    transform: none;
+  }
+
+}

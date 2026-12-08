@@ -1,0 +1,685 @@
+/* ==========================================================================
+   Advanced Grohair & Gloskin — Kovilpatti
+   Design tokens + base layer. Palette is sampled from src/assets/Logo.png
+   (brand red) on a white ground. Token names keep the old "gold" prefix.
+   ========================================================================== */
+
+:root {
+  /* "Gold" tokens now hold the brand red scale, dark → light */
+  --gold-900: #6b0f14;
+  --gold-800: #8f141b;
+  --gold-700: #b8161e;
+  --gold-600: #d71920;
+  --gold-500: #ed2229;
+  --gold-400: #f2575c;
+  --gold-300: #f7a3a6;
+  --gold-200: #fbd3d4;
+  --gold-100: #fdeaea;
+  --gold-050: #fff6f6;
+
+  /* Champagne / rose-gold — hero palette, pulled from the logo's own gradient
+     rather than a separate brand colour. Warm and desaturated: no pink. */
+  --champ-800: #5a1d20;
+  --champ-700: #7d2b30;
+  --champ-600: #a34a4f;
+  --champ-500: #c98083;
+  --champ-400: #dfa9ab;
+  --champ-300: #eccaca;
+  --champ-200: #f6e1e1;
+  --champ-100: #fbefef;
+  --champ-050: #fef8f8;
+
+  --peach: #fbe3e1;
+  --ivory: #fffafa;
+  --beige: #faf0ef;
+
+  /* Ink + neutrals */
+  --ink: #1c1112;
+  --ink-soft: #3f3234;
+  --body: #62575a;
+  --muted: #8b8082;
+  --line: #efe3e3;
+  --line-soft: #f7efef;
+
+  --white: #ffffff;
+  --cream: #fffafa;
+
+  /* Signature gradients */
+  --grad-gold: linear-gradient(
+    118deg,
+    var(--gold-800) 0%,
+    var(--gold-600) 26%,
+    var(--gold-300) 50%,
+    var(--gold-600) 74%,
+    var(--gold-800) 100%
+  );
+  --grad-gold-soft: linear-gradient(135deg, var(--gold-100) 0%, var(--white) 55%, var(--gold-100) 100%);
+
+  /* Same metallic sheen, but every stop is gold-700 or darker (>=3.65:1 on
+     cream). --grad-gold peaks at gold-300, which is only 1.33:1 — fine as a
+     rule or a fill, far too pale for text. Use this whenever gold IS the text. */
+  --grad-gold-deep: linear-gradient(
+    118deg,
+    var(--gold-900) 0%,
+    var(--gold-800) 26%,
+    var(--gold-700) 50%,
+    var(--gold-800) 74%,
+    var(--gold-900) 100%
+  );
+
+  /* THE CTA fill. Every gold call-to-action on the page draws from this one
+     declaration — the hero pair, the form submits, the sticky bar's Book
+     button — so they can never drift apart again.
+     Dark → bright → dark, and twice the button's width, so sliding it on hover
+     reads as light travelling across metal rather than as a colour change.
+     The ramp stays dark enough end to end to carry near-white text: a lighter
+     gold would push the midpoint under 2:1 and force ink instead. */
+  --grad-cta: linear-gradient(122deg, var(--gold-800) 0%, var(--gold-500) 52%, var(--gold-700) 100%);
+  --cta-ink: #fffdf8;
+
+  /* Elevation — warm-tinted so it sits inside the gold system */
+  --sh-xs: 0 1px 2px rgba(28, 17, 18, 0.04);
+  --sh-sm: 0 2px 10px rgba(28, 17, 18, 0.05);
+  --sh-md: 0 10px 30px -12px rgba(28, 17, 18, 0.12);
+  --sh-lg: 0 24px 60px -24px rgba(28, 17, 18, 0.18);
+  --sh-gold: 0 14px 34px -12px rgba(184, 22, 30, 0.42);
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-full: 999px;
+
+  --shell: 1200px;
+  --gutter: clamp(20px, 5vw, 48px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* One face across the whole page — Poppins carries body copy, UI and every
+     heading. `--font-display` is kept as an alias rather than deleted, so the
+     call sites that mean "this is display type" still read as such and can be
+     repointed in one place if a second face is ever reintroduced.
+     300–700 are loaded, so headings may ask for 600 without a faked bold. No
+     italic axis is requested, because nothing on the page is set in italic —
+     so nothing may set `font-style: italic`, or the browser will synthesize a
+     slant that overhangs its inline box and gets clipped by a masked reveal. */
+  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+/* Lenis drives scrolling itself once mounted; leaving CSS smooth-behaviour on
+   would run a second animation against it and produce a stutter. */
+html.lenis-on,
+html.lenis-on body {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--body);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Poppins has a large x-height and wide, geometric letterforms — the opposite
+   of the serif this scale was first cut for. Every heading therefore drops in
+   size, gains weight and tightens its tracking: a geometric sans set large and
+   loose reads as a system font, and set light it disappears. Negative tracking
+   is what makes it read as display type rather than large body copy. */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 5.1vw, 3.5rem);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(1.66rem, 3.5vw, 2.4rem);
+}
+
+h3 {
+  font-size: clamp(1.1rem, 1.6vw, 1.26rem);
+  letter-spacing: -0.02em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--gold-200);
+  color: var(--gold-900);
+}
+
+/* ---------- Scrollbar — the logo's gold, inset into the page ---------- */
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-600) var(--gold-050);
+}
+
+/* WebKit / Blink */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gold-050);
+}
+
+/* The transparent border plus padding-box clip is what insets the thumb, so it
+   reads as part of the page rather than a bar sitting on top of it. */
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--r-full);
+  background: linear-gradient(180deg, var(--gold-500), var(--gold-700));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--gold-600), var(--gold-900));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--gold-050);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-600);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Layout primitives ---------- */
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(64px, 9vw, 118px);
+}
+
+.section--tight {
+  padding-block: clamp(48px, 6vw, 76px);
+}
+
+.section--cream {
+  background: var(--cream);
+}
+
+.section-head {
+  max-width: 700px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.section-head p {
+  margin-top: 14px;
+  font-size: 1rem;
+}
+
+/* ---------- Eyebrow tag ---------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px 7px 13px;
+  margin-bottom: 20px;
+  border: 1px solid var(--gold-200);
+  border-radius: var(--r-full);
+  background: var(--gold-050);
+  color: var(--gold-800);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.eyebrow svg {
+  color: var(--gold-600);
+  flex: none;
+}
+
+/* ---------- Gold type treatment ---------- */
+
+.gold-text {
+  background: var(--grad-gold);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s var(--ease-soft) infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.rule {
+  width: 62px;
+  height: 3px;
+  border-radius: var(--r-full);
+  background: var(--grad-gold);
+  margin: 18px auto 0;
+}
+
+/* Height reservation for a section that has not downloaded yet. Deliberately
+   blank rather than a shimmer — a skeleton that is only ever on screen for a
+   frame reads as a glitch. */
+.lazy-ph {
+  width: 100%;
+}
+
+/* Closing hairline — a full-width line that fades out at both ends, so a
+   section reads as finished rather than just stopping. */
+.section-end {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: clamp(28px, 3.6vw, 44px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-200) 18%,
+    var(--gold-400) 50%,
+    var(--gold-200) 82%,
+    transparent
+  );
+}
+
+/* Off-screen but still announced — for live regions and labels that carry no
+   visual weight. Clipped rather than hidden, so screen readers keep reading it. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: var(--r-full);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    background-color 0.3s var(--ease-soft),
+    color 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft);
+}
+
+.btn svg {
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--gold {
+  color: var(--cta-ink);
+  background: var(--grad-cta);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  box-shadow: var(--sh-gold);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    background-position 0.7s var(--ease);
+}
+
+.btn--gold:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 18px 40px -12px rgba(184, 22, 30, 0.55);
+}
+
+/* Sheen sweep */
+.btn--gold::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.75s var(--ease);
+}
+
+.btn--gold:hover::after {
+  left: 130%;
+}
+
+/* Filled with the logo's own light gold rather than left white — on a cream
+   page a white button reads as a hole in the surface, and the tint ties the
+   secondary action to the brand without competing with the solid CTA. */
+.btn--outline {
+  color: var(--gold-900);
+  background: linear-gradient(120deg, var(--gold-050), var(--gold-100));
+  border: 1.5px solid var(--gold-300);
+  box-shadow: var(--sh-sm);
+}
+
+.btn--outline:hover {
+  border-color: var(--gold-600);
+  background: linear-gradient(120deg, var(--gold-100), var(--gold-200));
+  box-shadow: var(--sh-md);
+}
+
+.btn--ghost {
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+}
+
+.btn--ghost:hover {
+  border-color: var(--gold-400);
+  color: var(--gold-900);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--lg {
+  padding: 17px 34px;
+  font-size: 1rem;
+}
+
+.btn:hover svg.arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Scroll reveal ----------
+   Driven by keyframes, not transitions. Cards declare their own `transition`
+   shorthand for hover, which resets `transition-delay` and silently killed the
+   per-item stagger; an animation with `backwards` fill sidesteps that entirely
+   — the from-state holds through the delay, and once it finishes the element
+   falls back to its normal styles so hover behaves as usual. */
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  animation: reveal-in 0.85s var(--ease) var(--delay, 0ms) backwards;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* Cards get a touch of scale so a grid reads as pieces settling into place. */
+.trust__item.is-in,
+.svc.is-in,
+.why__item.is-in,
+.rev.is-in,
+.qa.is-in {
+  animation-name: reveal-card;
+}
+
+@keyframes reveal-card {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.965);
+  }
+}
+
+/* The case print used to ease out of a push-in keyed off `.rr__stage.is-in`.
+   The stage is no longer a `.reveal` — parking the section's entire content at
+   opacity 0 behind an observer meant a single miss rendered Real Results as an
+   empty band — so that hook is gone, and with it the entrance. `.rr__shot`
+   carries its own opacity and scale transition, which is what actually does
+   the work on every change of case. */
+
+/* ---------- Heading cascade ----------
+   A heading block is a single observer target, but its parts arrive on their
+   own beat — tag, then heading, then rule, then description, then any control
+   — so the block reads top-down instead of landing as one slab. The wrapper
+   itself is neutralised; all the motion belongs to the children.
+
+   `.results__head` nests its copy one level deeper, beside the rail arrows. */
+
+/* The wrapper is only the observer target — all motion belongs to the parts. */
+.section-head.reveal,
+.results__head.reveal,
+.reviews__aside.reveal {
+  opacity: 1;
+  animation: none;
+}
+
+.section-head > *,
+.results__head > div > *,
+.results__head > .rr__seal,
+.reviews__aside > * {
+  opacity: 0;
+}
+
+.section-head.is-in > *,
+.results__head.is-in > div > *,
+.results__head.is-in > .rr__seal,
+.reviews__aside.is-in > * {
+  opacity: 1;
+  animation: reveal-in 0.75s var(--ease) backwards;
+}
+
+/* Beat order, shared by every heading block. */
+.section-head.is-in > .eyebrow,
+.results__head.is-in > div > .eyebrow,
+.reviews__aside.is-in > .eyebrow {
+  animation-name: reveal-tag;
+  animation-delay: 60ms;
+}
+
+@keyframes reveal-tag {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+}
+
+.section-head.is-in > h2,
+.results__head.is-in > div > h2,
+.reviews__aside.is-in > h2 {
+  animation-delay: 170ms;
+}
+
+.section-head.is-in > .rule {
+  animation-name: reveal-rule;
+  animation-delay: 280ms;
+}
+
+@keyframes reveal-rule {
+  from {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+
+.section-head.is-in > p,
+.results__head.is-in > div > p,
+.reviews__aside.is-in > .reviews__intro {
+  animation-delay: 380ms;
+}
+
+.reviews__aside.is-in > .score {
+  animation-delay: 300ms;
+}
+
+.results__head.is-in > .rr__seal,
+.reviews__aside.is-in > .btn {
+  animation-delay: 470ms;
+}
+
+/* ---------- Ambient ornaments ----------
+   Purely decorative: a soft gold bloom in one corner and a faint dot field in
+   the other, so the generous whitespace around each section reads as designed
+   rather than empty. Both are clipped inside the section box — no negative
+   offsets — so they can never create horizontal overflow. */
+
+.booking::before,
+.about::before,
+.results::before,
+.services::before,
+.why::before,
+.reviews::before,
+.faq::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(460px, 42vw);
+  height: min(460px, 42vw);
+  background: radial-gradient(circle at 70% 30%, rgba(237, 34, 41, 0.13), transparent 62%);
+  pointer-events: none;
+}
+
+.results::after,
+.services::after,
+.why::after,
+.reviews::after,
+.faq::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(300px, 30vw);
+  height: 190px;
+  background-image: radial-gradient(rgba(184, 22, 30, 0.16) 1px, transparent 1px);
+  background-size: 17px 17px;
+  mask-image: linear-gradient(to top right, #000, transparent 72%);
+  -webkit-mask-image: linear-gradient(to top right, #000, transparent 72%);
+  pointer-events: none;
+}
+
+/* Content always sits above the ornaments. */
+.section > .shell,
+.section > .rail__track {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /* Nothing waits on an observer or a stagger when motion is off. */
+  .reveal,
+  .section-head > *,
+  .results__head > div > *,
+  .results__head > .rr__seal,
+  .reviews__aside > * {
+    opacity: 1;
+    transform: none;
+  }
+}
